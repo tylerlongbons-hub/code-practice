@@ -1,0 +1,218 @@
+[
+  {
+    "id": "dsa-1",
+    "u": "dsa",
+    "k": "mc",
+    "q": "What is the average time to check x in my_set?",
+    "ans": "O(1)",
+    "why": "Sets use hashing, so lookup takes about constant time.",
+    "hint": "Hash lookup.",
+    "code": "5 in {1, 5, 9}",
+    "opts": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n^2)"
+    ]
+  },
+  {
+    "id": "dsa-2",
+    "u": "dsa",
+    "k": "mc",
+    "q": "What is the worst-case time to check x in a list?",
+    "ans": "O(n)",
+    "why": "A list may need to check every item.",
+    "hint": "One by one.",
+    "opts": [
+      "O(n)",
+      "O(1)",
+      "O(log n)",
+      "O(n^2)"
+    ]
+  },
+  {
+    "id": "dsa-3",
+    "u": "dsa",
+    "k": "mc",
+    "q": "What is the average lookup time for d[key] in a dict?",
+    "ans": "O(1)",
+    "why": "Dicts are hash tables too.",
+    "hint": "Same as sets.",
+    "opts": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n^2)"
+    ]
+  },
+  {
+    "id": "dsa-4",
+    "u": "dsa",
+    "k": "mc",
+    "q": "A stack is...",
+    "ans": "Last in, first out",
+    "why": "The last item pushed is the first popped, like a stack of plates.",
+    "hint": "LIFO.",
+    "opts": [
+      "Last in, first out",
+      "First in, first out",
+      "Sorted",
+      "Random access only"
+    ]
+  },
+  {
+    "id": "dsa-5",
+    "u": "dsa",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "2 [1]",
+    "why": "pop removes and returns the last item, 2.",
+    "hint": "Last in, first out.",
+    "code": "stack = []\nstack.append(1); stack.append(2)\nprint(stack.pop(), stack)",
+    "opts": [
+      "2 [1]",
+      "1 [2]",
+      "2 [1, 2]",
+      "1 [1]"
+    ]
+  },
+  {
+    "id": "dsa-6",
+    "u": "dsa",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "1 [2, 3]",
+    "why": "A queue is first in, first out, so the oldest item 1 leaves first.",
+    "hint": "Like a line at a shop.",
+    "code": "from collections import deque\nq = deque([1, 2])\nq.append(3)\nprint(q.popleft(), list(q))",
+    "opts": [
+      "1 [2, 3]",
+      "3 [1, 2]",
+      "1 [1, 2, 3]",
+      "2 [1, 3]"
+    ]
+  },
+  {
+    "id": "dsa-7",
+    "u": "dsa",
+    "k": "mc",
+    "q": "deque is better than a list for a queue because...",
+    "ans": "popleft() is O(1), while list.pop(0) is O(n)",
+    "why": "Removing the first list item shifts every other item.",
+    "hint": "Shifting costs.",
+    "opts": [
+      "popleft() is O(1), while list.pop(0) is O(n)",
+      "It sorts automatically",
+      "It uses no memory",
+      "It only holds numbers"
+    ]
+  },
+  {
+    "id": "dsa-8",
+    "u": "dsa",
+    "k": "mc",
+    "q": "Binary search needs...",
+    "ans": "A sorted list",
+    "why": "It halves the search range by comparing with the middle.",
+    "hint": "Halving needs order.",
+    "opts": [
+      "A sorted list",
+      "A set",
+      "A linked list",
+      "Nothing special"
+    ]
+  },
+  {
+    "id": "dsa-9",
+    "u": "dsa",
+    "k": "mc",
+    "q": "How many steps does binary search need for about 1,000,000 items?",
+    "ans": "About 20",
+    "why": "Each step halves the range, and 2^20 is about a million. O(log n).",
+    "hint": "log2 of a million.",
+    "opts": [
+      "About 20",
+      "About 1,000",
+      "About 500,000",
+      "1,000,000"
+    ]
+  },
+  {
+    "id": "dsa-10",
+    "u": "dsa",
+    "k": "mc",
+    "q": "What is the time of a loop inside a loop over n items?",
+    "ans": "O(n^2)",
+    "why": "n iterations times n iterations.",
+    "hint": "Nested = multiply.",
+    "code": "for a in items:\n    for b in items:\n        ...",
+    "opts": [
+      "O(n^2)",
+      "O(n)",
+      "O(2n)",
+      "O(log n)"
+    ]
+  },
+  {
+    "id": "dsa-11",
+    "u": "dsa",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "3",
+    "why": "The set keeps 1, 2, 3 once each.",
+    "hint": "Unique values.",
+    "code": "print(len(set([1, 1, 2, 3, 3])))",
+    "opts": [
+      "3",
+      "5",
+      "2",
+      "4"
+    ]
+  },
+  {
+    "id": "dsa-12",
+    "u": "dsa",
+    "k": "mc",
+    "q": "Common pattern: find two numbers that add to a target in O(n).",
+    "ans": "Keep a set of seen numbers and check target - x",
+    "why": "Set lookups are O(1), so one pass is enough.",
+    "hint": "The two-sum trick.",
+    "opts": [
+      "Keep a set of seen numbers and check target - x",
+      "Check every pair",
+      "Sort and give up",
+      "Use recursion"
+    ]
+  },
+  {
+    "id": "dsa-13",
+    "u": "dsa",
+    "k": "mc",
+    "q": "Which structure fits undo history best?",
+    "ans": "Stack",
+    "why": "Undo takes back the most recent action first: last in, first out.",
+    "hint": "Most recent first.",
+    "opts": [
+      "Stack",
+      "Queue",
+      "Set",
+      "Dict"
+    ]
+  },
+  {
+    "id": "dsa-14",
+    "u": "dsa",
+    "k": "fill",
+    "q": "Use the fast queue pop",
+    "ans": "popleft",
+    "why": "deque.popleft() removes from the front in O(1).",
+    "hint": "Left side is the front.",
+    "code": "first = queue.___()",
+    "chips": [
+      "popleft",
+      "pop",
+      "pop(0)",
+      "shift"
+    ]
+  }
+]

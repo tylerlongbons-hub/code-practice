@@ -1,0 +1,114 @@
+[
+  {
+    "id": "comp",
+    "n": 1,
+    "name": "Comprehensions",
+    "icon": "🔁",
+    "blurb": "List, dict and set comprehensions"
+  },
+  {
+    "id": "fstr",
+    "n": 2,
+    "name": "f-strings",
+    "icon": "🎯",
+    "blurb": "Alignment, width, precision"
+  },
+  {
+    "id": "str",
+    "n": 3,
+    "name": "Strings & slicing",
+    "icon": "✂️",
+    "blurb": "Indexes, slices, string methods"
+  },
+  {
+    "id": "dict",
+    "n": 4,
+    "name": "Dicts, sets & idioms",
+    "icon": "🧰",
+    "blurb": "get, Counter, zip, sorted"
+  },
+  {
+    "id": "flow",
+    "n": 5,
+    "name": "Control flow & functions",
+    "icon": "🚦",
+    "blurb": "Early return, defaults, scope"
+  },
+  {
+    "id": "err",
+    "n": 6,
+    "name": "Errors",
+    "icon": "🛟",
+    "blurb": "except, raise from, finally, with"
+  },
+  {
+    "id": "cls",
+    "n": 7,
+    "name": "Classes & dataclasses",
+    "icon": "🏗️",
+    "blurb": "self, repr, property, inheritance"
+  },
+  {
+    "id": "mod",
+    "n": 8,
+    "name": "Modules & packages",
+    "icon": "📦",
+    "blurb": "Imports, python -m, __main__"
+  },
+  {
+    "id": "test",
+    "n": 9,
+    "name": "pytest",
+    "icon": "🧪",
+    "blurb": "assert, raises, fixtures, boundaries"
+  },
+  {
+    "id": "power",
+    "n": 10,
+    "name": "Python power tools",
+    "icon": "⚡",
+    "blurb": "Generators, decorators, itertools"
+  },
+  {
+    "id": "files",
+    "n": 11,
+    "name": "Files, CSV & JSON",
+    "icon": "📁",
+    "blurb": "pathlib, open, csv, json"
+  },
+  {
+    "id": "git",
+    "n": 12,
+    "name": "Git",
+    "icon": "🌿",
+    "blurb": "Commits, branches, conflicts"
+  },
+  {
+    "id": "sql",
+    "n": 13,
+    "name": "SQL basics",
+    "icon": "🗄️",
+    "blurb": "SELECT, GROUP BY, JOIN"
+  },
+  {
+    "id": "web",
+    "n": 14,
+    "name": "Web & APIs",
+    "icon": "🌐",
+    "blurb": "HTTP, status codes, REST"
+  },
+  {
+    "id": "js",
+    "n": 15,
+    "name": "JavaScript basics",
+    "icon": "🟨",
+    "blurb": "let, arrows, map, ==="
+  },
+  {
+    "id": "dsa",
+    "n": 16,
+    "name": "Data structures & Big-O",
+    "icon": "⏱️",
+    "blurb": "Lookups, stacks, binary search"
+  }
+]

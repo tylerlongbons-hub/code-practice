@@ -1,0 +1,213 @@
+[
+  {
+    "id": "test-1",
+    "u": "test",
+    "k": "mc",
+    "q": "What makes a pytest test pass?",
+    "ans": "The assert is True",
+    "why": "pytest runs test_ functions and fails them if an assert is False.",
+    "hint": "assert checks a condition.",
+    "code": "def test_double():\n    assert double(3) == 6",
+    "opts": [
+      "The assert is True",
+      "The test prints 6",
+      "The test returns True",
+      "The file is named test"
+    ]
+  },
+  {
+    "id": "test-2",
+    "u": "test",
+    "k": "fill",
+    "q": "Check that make(-1) raises ValueError",
+    "ans": "raises",
+    "why": "pytest.raises(...) passes only if that error is raised.",
+    "hint": "What word means an error is thrown?",
+    "code": "with pytest.___(ValueError):\n    make(-1)",
+    "chips": [
+      "raises",
+      "raises_error",
+      "expect",
+      "catch"
+    ]
+  },
+  {
+    "id": "test-3",
+    "u": "test",
+    "k": "mc",
+    "q": "What is tmp_path in a test?",
+    "ans": "A fixture giving a unique temporary folder as a Path",
+    "why": "pytest creates it for each test and passes it in by name.",
+    "hint": "Built-in fixture.",
+    "code": "def test_load(tmp_path):\n    ...",
+    "opts": [
+      "A fixture giving a unique temporary folder as a Path",
+      "A string with the test name",
+      "A global variable",
+      "A command-line flag"
+    ]
+  },
+  {
+    "id": "test-4",
+    "u": "test",
+    "k": "mc",
+    "q": "How do you use a fixture?",
+    "ans": "Add a test parameter with the same name",
+    "why": "pytest sees the parameter name and runs the fixture to supply it.",
+    "hint": "def test_title(book):",
+    "code": "@pytest.fixture\ndef book():\n    return Book(\"Dune\")",
+    "opts": [
+      "Add a test parameter with the same name",
+      "Call book() inside the test",
+      "Import it from pytest",
+      "Use it as a decorator on the test"
+    ]
+  },
+  {
+    "id": "test-5",
+    "u": "test",
+    "k": "mc",
+    "q": "What does parametrize do?",
+    "ans": "Runs the test once for each set of values",
+    "why": "Each tuple becomes one run, shown separately in -v output.",
+    "hint": "Two tuples, two runs.",
+    "code": "@pytest.mark.parametrize(\"n, out\", [(1, 2), (2, 4)])\ndef test_double(n, out):\n    assert double(n) == out",
+    "opts": [
+      "Runs the test once for each set of values",
+      "Runs the test twice as fast",
+      "Skips the test",
+      "Names the test"
+    ]
+  },
+  {
+    "id": "test-6",
+    "u": "test",
+    "k": "mc",
+    "q": "Fixture or parametrize: many tests share one Book object.",
+    "ans": "Fixture",
+    "why": "Fixture when many tests share one object; parametrize when one test needs many inputs.",
+    "hint": "Shared object = fixture.",
+    "opts": [
+      "Fixture",
+      "Parametrize",
+      "Neither",
+      "Both always"
+    ]
+  },
+  {
+    "id": "test-7",
+    "u": "test",
+    "k": "mc",
+    "q": "Fixture or parametrize: one test should run with 5 different inputs.",
+    "ans": "Parametrize",
+    "why": "Parametrize runs one test over many inputs and reports each separately.",
+    "hint": "Many inputs = parametrize.",
+    "opts": [
+      "Parametrize",
+      "Fixture",
+      "A loop inside the test",
+      "Copy the test 5 times"
+    ]
+  },
+  {
+    "id": "test-8",
+    "u": "test",
+    "k": "mc",
+    "q": "Why test the boundary, like 0.0 when negatives raise?",
+    "ans": "Bugs often hide right at the cutoff",
+    "why": "Off-by-one mistakes like < vs <= show up exactly at the edge.",
+    "hint": "< or <=?",
+    "opts": [
+      "Bugs often hide right at the cutoff",
+      "It is required by pytest",
+      "It makes tests faster",
+      "It avoids fixtures"
+    ]
+  },
+  {
+    "id": "test-9",
+    "u": "test",
+    "k": "bug",
+    "q": "Tap the line with the bug",
+    "ans": "3",
+    "why": "pytest.raises must be used with with: with pytest.raises(ValueError):",
+    "hint": "Which keyword is missing?",
+    "lines": [
+      "import pytest",
+      "def test_negative():",
+      "    pytest.raises(ValueError):",
+      "        make(-1)"
+    ]
+  },
+  {
+    "id": "test-10",
+    "u": "test",
+    "k": "mc",
+    "q": "Which file and function names does pytest collect by default?",
+    "ans": "test_*.py files and test_* functions",
+    "why": "By default pytest looks for test_ prefixes, and also *_test.py files.",
+    "hint": "Prefix test_.",
+    "opts": [
+      "test_*.py files and test_* functions",
+      "only files ending in _test.py",
+      "any file with assert",
+      "files ending in .test"
+    ]
+  },
+  {
+    "id": "test-11",
+    "u": "test",
+    "k": "mc",
+    "q": "What does pytest -v show?",
+    "ans": "Each test name with PASSED or FAILED",
+    "why": "-v is verbose: one line per test.",
+    "hint": "v for verbose.",
+    "opts": [
+      "Each test name with PASSED or FAILED",
+      "Only failures",
+      "Code coverage",
+      "The slowest test"
+    ]
+  },
+  {
+    "id": "test-12",
+    "u": "test",
+    "k": "order",
+    "q": "Put the test in order",
+    "why": "Import, define the test, open the raises block, then run the code that should fail.",
+    "hint": "The failing call goes inside the with.",
+    "lines": [
+      "import pytest",
+      "def test_negative_amount():",
+      "    with pytest.raises(ValueError):",
+      "        Expense(-1)"
+    ]
+  },
+  {
+    "id": "test-13",
+    "u": "test",
+    "k": "mc",
+    "q": "A test fails with AssertionError. What does that mean?",
+    "ans": "An assert was False",
+    "why": "AssertionError means the checked condition was not true. Other errors show as errors.",
+    "hint": "assert failed.",
+    "opts": [
+      "An assert was False",
+      "The file could not be imported",
+      "Python crashed",
+      "The test name is wrong"
+    ]
+  },
+  {
+    "id": "test-14",
+    "u": "test",
+    "k": "type",
+    "q": "Write an assert that checks add(2, 3) equals 5",
+    "ans": "assert add(2, 3) == 5",
+    "why": "assert, then the condition.",
+    "hint": "Start with assert.",
+    "accept": [
+      "assert add(2,3) == 5"
+    ]
+  }
+]

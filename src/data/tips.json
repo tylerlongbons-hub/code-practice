@@ -1,0 +1,213 @@
+[
+  {
+    "u": "comp",
+    "title": "Write the loop first",
+    "code": "# loop first\nresult = []\nfor x in nums:\n    result.append(x * 2)\n\n# then move the appended\n# expression to the front\nresult = [x * 2 for x in nums]",
+    "note": "[what I want] for [thing] in [collection]"
+  },
+  {
+    "u": "comp",
+    "title": "Filters go at the end",
+    "code": "nums = [1, 2, 3, 4, 5, 6]\nbig = [n for n in nums if n > 3]",
+    "out": "[4, 5, 6]",
+    "note": "The if at the end keeps only items that pass."
+  },
+  {
+    "u": "comp",
+    "title": "Dict and set comprehensions",
+    "code": "words = ['cat', 'horse']\nprint({w: len(w) for w in words})\nprint({len(w) for w in words})",
+    "out": "{'cat': 3, 'horse': 5}\n{3, 5}",
+    "note": "Curly braces: key: value makes a dict, a single value makes a set."
+  },
+  {
+    "u": "fstr",
+    "title": "Order inside the braces",
+    "code": "# {value : align width .precision type}\nprice = 1234.5\nprint(f'|{price:>10,.2f}|')",
+    "out": "|  1,234.50|",
+    "note": "After the colon: < left, > right, ^ center, then width, then .precision, then type."
+  },
+  {
+    "u": "fstr",
+    "title": "Padding shown with | markers",
+    "code": "name = 'Bo'\nprint(f'|{name:<5}|')\nprint(f'|{name:>5}|')\nprint(f'|{name:^5}|')",
+    "out": "|Bo   |\n|   Bo|\n| Bo  |",
+    "note": "Width is the total number of boxes. Extra boxes fill with spaces."
+  },
+  {
+    "u": "fstr",
+    "title": "!r shows quotes",
+    "code": "pet = 'cat'\nprint(f'{pet} vs {pet!r}')",
+    "out": "cat vs 'cat'",
+    "note": "!r is handy in error messages to show exactly what came in."
+  },
+  {
+    "u": "str",
+    "title": "Slice = start : stop",
+    "code": "s = 'python'\nprint(s[0:2], s[2:], s[:2])",
+    "out": "py thon py",
+    "note": "Start is included, stop is not."
+  },
+  {
+    "u": "str",
+    "title": "Negative indexes count from the end",
+    "code": "s = 'python'\nprint(s[-1], s[-3:], s[::-1])",
+    "out": "n hon nohtyp",
+    "note": "[::-1] walks backwards, which reverses the string."
+  },
+  {
+    "u": "dict",
+    "title": "get avoids KeyError",
+    "code": "ages = {'cat': 3}\nprint(ages.get('dog', 0))",
+    "out": "0",
+    "note": "get returns the default when the key is missing."
+  },
+  {
+    "u": "dict",
+    "title": ".sort() returns None",
+    "code": "nums = [3, 1]\nprint(sorted(nums))\nprint(nums.sort())",
+    "out": "[1, 3]\nNone",
+    "note": "sorted() gives a new list. .sort() changes the list in place and returns None."
+  },
+  {
+    "u": "dict",
+    "title": "enumerate and zip",
+    "code": "for i, p in enumerate(['cat', 'dog']):\n    print(i, p)\nprint(list(zip([1, 2], 'ab')))",
+    "out": "0 cat\n1 dog\n[(1, 'a'), (2, 'b')]",
+    "note": "enumerate adds a counter. zip pairs items up and stops at the shortest."
+  },
+  {
+    "u": "flow",
+    "title": "Early return beats else",
+    "code": "def label(n):\n    if n < 0:\n        return 'neg'\n    return 'ok'",
+    "out": "label(-1) -> 'neg'\nlabel(3)  -> 'ok'",
+    "note": "Handle the special case first and return, then the main path stays flat."
+  },
+  {
+    "u": "flow",
+    "title": "Mutable default trap",
+    "code": "def add(x, bag=[]):   # shared!\n    bag.append(x)\n    return bag",
+    "note": "The default list is made once. Use bag=None and create [] inside."
+  },
+  {
+    "u": "err",
+    "title": "Catch specific errors",
+    "code": "try:\n    n = int('x')\nexcept ValueError as err:\n    print('bad:', err)",
+    "out": "bad: invalid literal for int() with base 10: 'x'",
+    "note": "Name the exception you expect, not a bare except."
+  },
+  {
+    "u": "err",
+    "title": "raise ... from",
+    "code": "try:\n    n = int('x')\nexcept ValueError as err:\n    raise ValueError('bad n') from err",
+    "note": "Keeps the original error in the traceback so you can see the cause."
+  },
+  {
+    "u": "cls",
+    "title": "self is the object",
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n\nprint(Pet('Rex').name)",
+    "out": "Rex",
+    "note": "__init__ runs when you create the object and stores data on self."
+  },
+  {
+    "u": "cls",
+    "title": "Dataclasses write the boring parts",
+    "code": "from dataclasses import dataclass\n\n@dataclass\nclass Book:\n    title: str\n\nprint(Book('Dune'))",
+    "out": "Book(title='Dune')",
+    "note": "@dataclass creates __init__, __repr__ and __eq__ for you."
+  },
+  {
+    "u": "mod",
+    "title": "Importing a file runs it",
+    "code": "# tools.py\ndef f():\n    ...\n\nif __name__ == '__main__':\n    print('only when run')",
+    "note": "__name__ is '__main__' only in the file you run. Imports set it to the module name."
+  },
+  {
+    "u": "mod",
+    "title": "Packages and -m",
+    "code": "# from inside the package\nfrom .models import Book\n\n# run from the folder above\npython -m pkg.report",
+    "note": "A dot means 'this package'. Run a package file with -m so the dot has a parent."
+  },
+  {
+    "u": "test",
+    "title": "pytest is plain assert",
+    "code": "def test_double():\n    assert double(3) == 6",
+    "note": "Files test_*.py, functions test_*. Run with pytest -v."
+  },
+  {
+    "u": "test",
+    "title": "Expecting an error",
+    "code": "import pytest\n\ndef test_negative():\n    with pytest.raises(ValueError):\n        make(-1)",
+    "note": "The test passes only if the error is raised."
+  },
+  {
+    "u": "power",
+    "title": "yield pauses a function",
+    "code": "def two():\n    yield 'a'\n    yield 'b'\n\nprint(list(two()))",
+    "out": "['a', 'b']",
+    "note": "A generator gives values one at a time, only when asked."
+  },
+  {
+    "u": "power",
+    "title": "A decorator wraps a function",
+    "code": "def loud(fn):\n    def wrapper():\n        return fn() + '!'\n    return wrapper\n\n@loud\ndef hi():\n    return 'hi'\n\nprint(hi())",
+    "out": "hi!",
+    "note": "@loud replaces hi with wrapper."
+  },
+  {
+    "u": "files",
+    "title": "pathlib builds paths",
+    "code": "from pathlib import Path\np = Path('music') / 'rock.txt'\nprint(p, p.suffix)",
+    "out": "music/rock.txt .txt",
+    "note": "/ joins path pieces on any operating system."
+  },
+  {
+    "u": "files",
+    "title": "with closes the file",
+    "code": "with open('a.txt') as f:\n    text = f.read()",
+    "note": "Leaving the with block closes the file, even if an error happens."
+  },
+  {
+    "u": "git",
+    "title": "The basic loop",
+    "code": "git status\ngit add .\ngit commit -m 'msg'\ngit push",
+    "note": "add stages changes, commit saves them locally, push sends them to the remote."
+  },
+  {
+    "u": "sql",
+    "title": "Filter rows with WHERE",
+    "code": "SELECT name FROM pets\nWHERE kind = 'cat';",
+    "note": "Text values go in single quotes."
+  },
+  {
+    "u": "sql",
+    "title": "Group and count",
+    "code": "SELECT kind, COUNT(*)\nFROM pets\nGROUP BY kind;",
+    "note": "GROUP BY makes one row per group, and COUNT counts rows in each."
+  },
+  {
+    "u": "web",
+    "title": "Status codes at a glance",
+    "code": "200 OK          201 Created\n400 Bad request 404 Not found\n500 Server error",
+    "note": "2xx worked, 4xx is the client's fault, 5xx is the server's fault."
+  },
+  {
+    "u": "js",
+    "title": "Arrow functions",
+    "code": "const double = (x) => x * 2;\nconsole.log([1, 2].map(double));",
+    "out": "[ 2, 4 ]",
+    "note": "Like a short lambda: parameters, =>, then the returned value."
+  },
+  {
+    "u": "js",
+    "title": "=== does not convert types",
+    "code": "console.log(1 == '1');   // true\nconsole.log(1 === '1');  // false",
+    "note": "Prefer === so '1' and 1 stay different."
+  },
+  {
+    "u": "dsa",
+    "title": "Set lookup is fast",
+    "code": "nums = [4, 8, 15]\nseen = set(nums)\nprint(8 in seen)",
+    "out": "True",
+    "note": "x in list checks items one by one (O(n)). x in set or dict jumps straight there (O(1))."
+  }
+]

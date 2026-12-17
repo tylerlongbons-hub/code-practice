@@ -1,0 +1,221 @@
+[
+  {
+    "id": "flow-1",
+    "u": "flow",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "no",
+    "why": "0 is falsy, so the else branch runs.",
+    "hint": "Is 0 truthy?",
+    "code": "x = 0\nprint(\"yes\" if x else \"no\")",
+    "opts": [
+      "no",
+      "yes",
+      "0",
+      "Error"
+    ]
+  },
+  {
+    "id": "flow-2",
+    "u": "flow",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "none 0",
+    "why": "f() gets None. f(0) gets 0, which is not None, so it returns 0.",
+    "hint": "0 is None? No.",
+    "code": "def f(x=None):\n    if x is None:\n        return \"none\"\n    return x\nprint(f(), f(0))",
+    "opts": [
+      "none 0",
+      "none none",
+      "None 0",
+      "none None"
+    ]
+  },
+  {
+    "id": "flow-3",
+    "u": "flow",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "6",
+    "why": "*args collects all positional arguments into a tuple.",
+    "hint": "sum of 1, 2, 3.",
+    "code": "def add(*args):\n    return sum(args)\nprint(add(1, 2, 3))",
+    "opts": [
+      "6",
+      "(1, 2, 3)",
+      "3",
+      "Error"
+    ]
+  },
+  {
+    "id": "flow-4",
+    "u": "flow",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[('a', 1), ('b', 2)]",
+    "why": "**kwargs collects keyword arguments into a dict, and sorted orders by key.",
+    "hint": "sorted by key name.",
+    "code": "def show(**kw):\n    return sorted(kw.items())\nprint(show(b=2, a=1))",
+    "opts": [
+      "[('a', 1), ('b', 2)]",
+      "[('b', 2), ('a', 1)]",
+      "{'b': 2, 'a': 1}",
+      "Error"
+    ]
+  },
+  {
+    "id": "flow-5",
+    "u": "flow",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "False True False",
+    "why": "Empty list is falsy. The string \"0\" is not empty, so it is truthy. None is falsy.",
+    "hint": "Non-empty strings are truthy.",
+    "code": "print(bool([]), bool(\"0\"), bool(None))",
+    "opts": [
+      "False True False",
+      "False False False",
+      "True True False",
+      "False True True"
+    ]
+  },
+  {
+    "id": "flow-6",
+    "u": "flow",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "10 5",
+    "why": "x = 10 inside f makes a local variable. The outer x stays 5.",
+    "hint": "Assignment inside a function is local.",
+    "code": "x = 5\ndef f():\n    x = 10\n    return x\nprint(f(), x)",
+    "opts": [
+      "10 5",
+      "10 10",
+      "5 5",
+      "5 10"
+    ]
+  },
+  {
+    "id": "flow-7",
+    "u": "flow",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "['a'] ['b']",
+    "why": "Each call makes a fresh list, so the calls don't share.",
+    "hint": "None means make a new list.",
+    "code": "def add_item(item, bag=None):\n    if bag is None:\n        bag = []\n    bag.append(item)\n    return bag\nprint(add_item(\"a\"), add_item(\"b\"))",
+    "opts": [
+      "['a'] ['b']",
+      "['a'] ['a', 'b']",
+      "['a', 'b'] ['a', 'b']",
+      "None None"
+    ]
+  },
+  {
+    "id": "flow-8",
+    "u": "flow",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "['a', 'b']",
+    "why": "The default list is created once and reused, so \"a\" is still in it.",
+    "hint": "The mutable default bug.",
+    "code": "def add_item(item, bag=[]):\n    bag.append(item)\n    return bag\nadd_item(\"a\")\nprint(add_item(\"b\"))",
+    "opts": [
+      "['a', 'b']",
+      "['b']",
+      "['a']",
+      "[]"
+    ]
+  },
+  {
+    "id": "flow-9",
+    "u": "flow",
+    "k": "mc",
+    "q": "Which check is the right way to test for None?",
+    "ans": "if x is None",
+    "why": "is checks identity, and None is a single object. if not x also catches 0, \"\" and [].",
+    "hint": "Use is with None.",
+    "opts": [
+      "if x is None",
+      "if x == None always required",
+      "if x is \"None\"",
+      "if not x is the same"
+    ]
+  },
+  {
+    "id": "flow-10",
+    "u": "flow",
+    "k": "bug",
+    "q": "Tap the line with the bug",
+    "ans": "1",
+    "why": "The mutable default [] is shared between calls. Use items=None and create [] inside.",
+    "hint": "Look at the default value.",
+    "lines": [
+      "def add(item, items=[]):",
+      "    items.append(item)",
+      "    return items"
+    ]
+  },
+  {
+    "id": "flow-11",
+    "u": "flow",
+    "k": "order",
+    "q": "Put the early-return function in order",
+    "why": "Define the function, handle the bad case and return, then return the normal result.",
+    "hint": "Guard clause first.",
+    "lines": [
+      "def check(age):",
+      "    if age < 0:",
+      "        return \"invalid\"",
+      "    return \"ok\""
+    ]
+  },
+  {
+    "id": "flow-12",
+    "u": "flow",
+    "k": "mc",
+    "q": "What does **kwargs hold inside the function?",
+    "ans": "A dict of keyword arguments",
+    "why": "Two stars means keyword arguments, stored by name in a dict.",
+    "hint": "Two stars, dict.",
+    "code": "def f(**kwargs): ...",
+    "opts": [
+      "A dict of keyword arguments",
+      "A list of positional arguments",
+      "A single string",
+      "A tuple"
+    ]
+  },
+  {
+    "id": "flow-13",
+    "u": "flow",
+    "k": "fill",
+    "q": "Return early when name is None",
+    "ans": "is",
+    "why": "Use is None to test for None.",
+    "hint": "Which keyword checks identity?",
+    "code": "if name ___ None:\n    return",
+    "chips": [
+      "is",
+      "==",
+      "in",
+      "not"
+    ]
+  },
+  {
+    "id": "flow-14",
+    "u": "flow",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "neg ok",
+    "why": "-1 returns early with \"neg\". 2 skips the if and returns \"ok\".",
+    "hint": "Early return ends the function.",
+    "code": "def f(n):\n    if n < 0:\n        return \"neg\"\n    return \"ok\"\nprint(f(-1), f(2))",
+    "opts": [
+      "neg ok",
+      "neg neg",
+      "ok ok",
+      "neg None"
+    ]
+  }
+]

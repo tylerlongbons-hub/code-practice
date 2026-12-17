@@ -1,0 +1,272 @@
+[
+  {
+    "id": "dict-1",
+    "u": "dict",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "0",
+    "why": "\"dog\" is missing, so get returns the default 0.",
+    "hint": "get(key, default).",
+    "code": "d = {\"cat\": 2}\nprint(d.get(\"dog\", 0))",
+    "opts": [
+      "0",
+      "None",
+      "KeyError",
+      "2"
+    ]
+  },
+  {
+    "id": "dict-2",
+    "u": "dict",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "{'a': 2, 'b': 1}",
+    "why": "get starts missing keys at 0, then adds 1. a appears twice.",
+    "hint": "Count the a's in aba.",
+    "code": "counts = {}\nfor c in \"aba\":\n    counts[c] = counts.get(c, 0) + 1\nprint(counts)",
+    "opts": [
+      "{'a': 2, 'b': 1}",
+      "{'a': 1, 'b': 1}",
+      "{'aba': 1}",
+      "{'a': 3}"
+    ]
+  },
+  {
+    "id": "dict-3",
+    "u": "dict",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[('a', 2)]",
+    "why": "a and b both appear twice. Ties keep the first one seen, so a wins.",
+    "hint": "Which letter shows up first?",
+    "code": "from collections import Counter\nprint(Counter(\"aabbc\").most_common(1))",
+    "opts": [
+      "[('a', 2)]",
+      "{'a': 2}",
+      "['a', 'b']",
+      "[('b', 2)]"
+    ]
+  },
+  {
+    "id": "dict-4",
+    "u": "dict",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "{'pets': ['cat']}",
+    "why": "defaultdict(list) creates an empty list for a new key, so append works right away.",
+    "hint": "What does list() make?",
+    "code": "from collections import defaultdict\ng = defaultdict(list)\ng[\"pets\"].append(\"cat\")\nprint(dict(g))",
+    "opts": [
+      "{'pets': ['cat']}",
+      "{'pets': 'cat'}",
+      "{'cat': ['pets']}",
+      "KeyError"
+    ]
+  },
+  {
+    "id": "dict-5",
+    "u": "dict",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "None",
+    "why": ".sort() sorts the list in place and returns None.",
+    "hint": "In-place methods usually return None.",
+    "code": "nums = [3, 1, 2]\nprint(nums.sort())",
+    "opts": [
+      "None",
+      "[1, 2, 3]",
+      "[3, 2, 1]",
+      "[3, 1, 2]"
+    ]
+  },
+  {
+    "id": "dict-6",
+    "u": "dict",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[1, 2, 3] [3, 1, 2]",
+    "why": "sorted() returns a new sorted list and leaves nums unchanged.",
+    "hint": "sorted doesn't modify the original.",
+    "code": "nums = [3, 1, 2]\nprint(sorted(nums), nums)",
+    "opts": [
+      "[1, 2, 3] [3, 1, 2]",
+      "[1, 2, 3] [1, 2, 3]",
+      "[3, 1, 2] [1, 2, 3]",
+      "None [1, 2, 3]"
+    ]
+  },
+  {
+    "id": "dict-7",
+    "u": "dict",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "1 cat\n2 dog",
+    "why": "enumerate pairs a counter with each item, and start=1 begins at 1.",
+    "hint": "start=1.",
+    "code": "for i, p in enumerate([\"cat\", \"dog\"], start=1):\n    print(i, p)",
+    "opts": [
+      "1 cat\n2 dog",
+      "0 cat\n1 dog",
+      "cat 1\ndog 2",
+      "1 cat 2 dog"
+    ]
+  },
+  {
+    "id": "dict-8",
+    "u": "dict",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[(1, 'a'), (2, 'b')]",
+    "why": "zip stops at the shortest input, so 3 is dropped.",
+    "hint": "\"ab\" has only 2 characters.",
+    "code": "print(list(zip([1, 2, 3], \"ab\")))",
+    "opts": [
+      "[(1, 'a'), (2, 'b')]",
+      "[(1, 'a'), (2, 'b'), (3, None)]",
+      "[(1, 2, 3, 'a', 'b')]",
+      "[1, 'a', 2, 'b']"
+    ]
+  },
+  {
+    "id": "dict-9",
+    "u": "dict",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "True False",
+    "why": "any is True if at least one item is truthy (3). all is False because 0 is falsy.",
+    "hint": "0 and \"\" are falsy.",
+    "code": "print(any([0, \"\", 3]), all([1, 2, 0]))",
+    "opts": [
+      "True False",
+      "True True",
+      "False False",
+      "False True"
+    ]
+  },
+  {
+    "id": "dict-10",
+    "u": "dict",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "1 [2, 3, 4]",
+    "why": "a takes the first item, and *rest collects the rest into a list.",
+    "hint": "The star grabs what's left.",
+    "code": "a, *rest = [1, 2, 3, 4]\nprint(a, rest)",
+    "opts": [
+      "1 [2, 3, 4]",
+      "(1,) [2, 3, 4]",
+      "1 (2, 3, 4)",
+      "[1] [2, 3, 4]"
+    ]
+  },
+  {
+    "id": "dict-11",
+    "u": "dict",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "{'k': [1, 2]}",
+    "why": "setdefault adds the empty list only the first time, then returns the same list.",
+    "hint": "Second call finds \"k\" already there.",
+    "code": "d = {}\nd.setdefault(\"k\", []).append(1)\nd.setdefault(\"k\", []).append(2)\nprint(d)",
+    "opts": [
+      "{'k': [1, 2]}",
+      "{'k': [2]}",
+      "{'k': [1]}",
+      "{'k': []}"
+    ]
+  },
+  {
+    "id": "dict-12",
+    "u": "dict",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "['a', 'bb', 'ccc']",
+    "why": "key=len sorts by length: 1, 2, 3.",
+    "hint": "Shortest first.",
+    "code": "print(sorted([\"bb\", \"a\", \"ccc\"], key=len))",
+    "opts": [
+      "['a', 'bb', 'ccc']",
+      "['bb', 'a', 'ccc']",
+      "['ccc', 'bb', 'a']",
+      "['a', 'ccc', 'bb']"
+    ]
+  },
+  {
+    "id": "dict-13",
+    "u": "dict",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "{1, 2, 3, 4}",
+    "why": "The | operator is set union: everything from both sets, no duplicates.",
+    "hint": "Sets never keep duplicates.",
+    "code": "print({1, 2, 2, 3} | {3, 4})",
+    "opts": [
+      "{1, 2, 3, 4}",
+      "{3}",
+      "{1, 2, 2, 3, 3, 4}",
+      "[1, 2, 3, 4]"
+    ]
+  },
+  {
+    "id": "dict-14",
+    "u": "dict",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "1 2 3",
+    "why": "join needs strings, so each number is converted with str first.",
+    "hint": "join can't glue ints directly.",
+    "code": "print(\" \".join(str(n) for n in [1, 2, 3]))",
+    "opts": [
+      "1 2 3",
+      "123",
+      "['1', '2', '3']",
+      "TypeError"
+    ]
+  },
+  {
+    "id": "dict-15",
+    "u": "dict",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "2 1",
+    "why": "Tuple unpacking swaps the two values in one line.",
+    "hint": "The right side is built first.",
+    "code": "a, b = 1, 2\na, b = b, a\nprint(a, b)",
+    "opts": [
+      "2 1",
+      "1 2",
+      "2 2",
+      "1 1"
+    ]
+  },
+  {
+    "id": "dict-16",
+    "u": "dict",
+    "k": "fill",
+    "q": "Loop over keys and values together",
+    "ans": "items",
+    "why": ".items() gives (key, value) pairs.",
+    "hint": "Which dict method returns pairs?",
+    "code": "for k, v in scores.___():",
+    "chips": [
+      "items",
+      "keys",
+      "values",
+      "pairs"
+    ]
+  },
+  {
+    "id": "dict-17",
+    "u": "dict",
+    "k": "bug",
+    "q": "Tap the line with the bug",
+    "ans": "2",
+    "why": "nums.sort() returns None, so nums becomes None. Use nums.sort() alone, or nums = sorted(nums).",
+    "hint": "What does .sort() return?",
+    "lines": [
+      "nums = [3, 1, 2]",
+      "nums = nums.sort()",
+      "print(nums[0])"
+    ]
+  }
+]

@@ -1,0 +1,214 @@
+[
+  {
+    "id": "err-1",
+    "u": "err",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "bad\ndone",
+    "why": "int(\"x\") raises ValueError, the except handles it, and finally always runs.",
+    "hint": "finally runs no matter what.",
+    "code": "try:\n    int(\"x\")\nexcept ValueError:\n    print(\"bad\")\nfinally:\n    print(\"done\")",
+    "opts": [
+      "bad\ndone",
+      "bad",
+      "done",
+      "Error"
+    ]
+  },
+  {
+    "id": "err-2",
+    "u": "err",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "ZeroDivisionError",
+    "why": "Dividing by zero raises ZeroDivisionError. __name__ gives the class name as text.",
+    "hint": "What error does / 0 cause?",
+    "code": "try:\n    print(1 / 0)\nexcept ZeroDivisionError as e:\n    print(type(e).__name__)",
+    "opts": [
+      "ZeroDivisionError",
+      "0",
+      "inf",
+      "ValueError"
+    ]
+  },
+  {
+    "id": "err-3",
+    "u": "err",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "meow",
+    "why": "A custom exception is a class that inherits from Exception. Printing it shows its message.",
+    "hint": "print(e) shows the message.",
+    "code": "class TooLoud(Exception):\n    pass\ntry:\n    raise TooLoud(\"meow\")\nexcept TooLoud as e:\n    print(e)",
+    "opts": [
+      "meow",
+      "TooLoud",
+      "TooLoud(\"meow\")",
+      "nothing"
+    ]
+  },
+  {
+    "id": "err-4",
+    "u": "err",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "a\nb",
+    "why": "No error happens, and finally still runs after the try block.",
+    "hint": "finally always runs.",
+    "code": "try:\n    print(\"a\")\nfinally:\n    print(\"b\")",
+    "opts": [
+      "a\nb",
+      "a",
+      "b",
+      "b\na"
+    ]
+  },
+  {
+    "id": "err-5",
+    "u": "err",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "good 3",
+    "why": "else runs only when no exception happened.",
+    "hint": "Did int(\"3\") fail?",
+    "code": "try:\n    x = int(\"3\")\nexcept ValueError:\n    print(\"bad\")\nelse:\n    print(\"good\", x)",
+    "opts": [
+      "good 3",
+      "bad",
+      "good",
+      "3"
+    ]
+  },
+  {
+    "id": "err-6",
+    "u": "err",
+    "k": "fill",
+    "q": "Re-raise but keep the original cause",
+    "ans": "from",
+    "why": "raise ... from err links the new error to the original.",
+    "hint": "Which word shows the cause?",
+    "code": "except ValueError as err:\n    raise ValueError(\"bad amount\") ___ err",
+    "chips": [
+      "from",
+      "as",
+      "with",
+      "cause"
+    ]
+  },
+  {
+    "id": "err-7",
+    "u": "err",
+    "k": "mc",
+    "q": "Why use with open(...) as f:?",
+    "ans": "The file is closed automatically",
+    "why": "with calls cleanup on exit, even if an error happens.",
+    "hint": "Think about closing.",
+    "opts": [
+      "The file is closed automatically",
+      "It reads faster",
+      "It creates the file if missing",
+      "It skips errors"
+    ]
+  },
+  {
+    "id": "err-8",
+    "u": "err",
+    "k": "bug",
+    "q": "Tap the line with the bug",
+    "ans": "3",
+    "why": "A bare except catches everything, even Ctrl+C. Catch the specific error: except ValueError:.",
+    "hint": "Which line catches too much?",
+    "lines": [
+      "try:",
+      "    n = int(text)",
+      "except:",
+      "    n = 0"
+    ]
+  },
+  {
+    "id": "err-9",
+    "u": "err",
+    "k": "order",
+    "q": "Put the try block in order",
+    "why": "Try the conversion, catch the specific error, then raise a clearer one from it.",
+    "hint": "except comes after try.",
+    "lines": [
+      "try:",
+      "    value = int(text)",
+      "except ValueError as err:",
+      "    raise ValueError(\"bad text\") from err"
+    ]
+  },
+  {
+    "id": "err-10",
+    "u": "err",
+    "k": "mc",
+    "q": "Which exception does int(\"abc\") raise?",
+    "ans": "ValueError",
+    "why": "The type is right (a string) but the value can't become an int.",
+    "hint": "Right type, bad value.",
+    "opts": [
+      "ValueError",
+      "TypeError",
+      "KeyError",
+      "NameError"
+    ]
+  },
+  {
+    "id": "err-11",
+    "u": "err",
+    "k": "mc",
+    "q": "Which exception does {\"a\": 1}[\"b\"] raise?",
+    "ans": "KeyError",
+    "why": "A missing dict key raises KeyError.",
+    "hint": "It's about a key.",
+    "opts": [
+      "KeyError",
+      "IndexError",
+      "ValueError",
+      "AttributeError"
+    ]
+  },
+  {
+    "id": "err-12",
+    "u": "err",
+    "k": "mc",
+    "q": "Which exception does [1, 2][5] raise?",
+    "ans": "IndexError",
+    "why": "A list index past the end raises IndexError.",
+    "hint": "It's about a position.",
+    "opts": [
+      "IndexError",
+      "KeyError",
+      "ValueError",
+      "StopIteration"
+    ]
+  },
+  {
+    "id": "err-13",
+    "u": "err",
+    "k": "mc",
+    "q": "What does finally do?",
+    "ans": "Runs whether or not an error happened",
+    "why": "finally is for cleanup that must always happen.",
+    "hint": "Think of closing resources.",
+    "opts": [
+      "Runs whether or not an error happened",
+      "Runs only on error",
+      "Runs only on success",
+      "Retries the try block"
+    ]
+  },
+  {
+    "id": "err-14",
+    "u": "err",
+    "k": "type",
+    "q": "Write the line that raises ValueError with message \"bad\"",
+    "ans": "raise ValueError(\"bad\")",
+    "why": "raise, the exception class, then the message in parentheses.",
+    "hint": "Start with raise.",
+    "accept": [
+      "raise ValueError('bad')"
+    ]
+  }
+]

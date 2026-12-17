@@ -1,0 +1,250 @@
+[
+  {
+    "id": "cls-1",
+    "u": "cls",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "Pet('Rex')\n[Pet('Rex')]",
+    "why": "print uses __repr__ here, and lists always show their items with repr, so quotes appear.",
+    "hint": "!r adds quotes.",
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n    def __repr__(self):\n        return f\"Pet({self.name!r})\"\np = Pet(\"Rex\")\nprint(p)\nprint([p])",
+    "opts": [
+      "Pet('Rex')\n[Pet('Rex')]",
+      "Pet('Rex')\n[Pet(Rex)]",
+      "<Pet object>\n[<Pet object>]",
+      "Rex\n[Rex]"
+    ]
+  },
+  {
+    "id": "cls-2",
+    "u": "cls",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "True\nSong(title='Hi', plays=0)",
+    "why": "Dataclasses compare field by field and get a readable repr. plays defaults to 0.",
+    "hint": "Same fields means equal.",
+    "code": "from dataclasses import dataclass\n@dataclass\nclass Song:\n    title: str\n    plays: int = 0\nprint(Song(\"Hi\") == Song(\"Hi\"))\nprint(Song(\"Hi\"))",
+    "opts": [
+      "True\nSong(title='Hi', plays=0)",
+      "False\nSong(title='Hi', plays=0)",
+      "True\n<Song object>",
+      "False\nSong(Hi)"
+    ]
+  },
+  {
+    "id": "cls-3",
+    "u": "cls",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "neg",
+    "why": "__post_init__ runs right after the generated __init__, so it can validate fields.",
+    "hint": "The check raises \"neg\".",
+    "code": "from dataclasses import dataclass\n@dataclass\nclass Book:\n    pages: int\n    def __post_init__(self):\n        if self.pages < 0:\n            raise ValueError(\"neg\")\ntry:\n    Book(-1)\nexcept ValueError as e:\n    print(e)",
+    "opts": [
+      "neg",
+      "-1",
+      "nothing",
+      "Book"
+    ]
+  },
+  {
+    "id": "cls-4",
+    "u": "cls",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "12",
+    "why": "@property lets you read a method like an attribute, without ().",
+    "hint": "No parentheses needed.",
+    "code": "class Circle:\n    def __init__(self, r):\n        self.r = r\n    @property\n    def area(self):\n        return 3 * self.r * self.r\nc = Circle(2)\nprint(c.area)",
+    "opts": [
+      "12",
+      "<method>",
+      "Error",
+      "6"
+    ]
+  },
+  {
+    "id": "cls-5",
+    "u": "cls",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "2",
+    "why": "total lives on the class and is shared. Two objects were made, so it is 2.",
+    "hint": "Class attributes are shared.",
+    "code": "class Counter:\n    total = 0\n    def __init__(self):\n        Counter.total += 1\n    @classmethod\n    def count(cls):\n        return cls.total\nCounter(); Counter()\nprint(Counter.count())",
+    "opts": [
+      "2",
+      "0",
+      "1",
+      "Error"
+    ]
+  },
+  {
+    "id": "cls-6",
+    "u": "cls",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "meow ...",
+    "why": "Cat overrides speak. Animal keeps its own version.",
+    "hint": "The child replaces the method.",
+    "code": "class Animal:\n    def speak(self):\n        return \"...\"\nclass Cat(Animal):\n    def speak(self):\n        return \"meow\"\nprint(Cat().speak(), Animal().speak())",
+    "opts": [
+      "meow ...",
+      "meow meow",
+      "... ...",
+      "... meow"
+    ]
+  },
+  {
+    "id": "cls-7",
+    "u": "cls",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "4 Bo",
+    "why": "A staticmethod needs no self and can be called on the class.",
+    "hint": "staticmethod takes no self.",
+    "code": "class Dog:\n    def __init__(self, name):\n        self.name = name\n    @staticmethod\n    def legs():\n        return 4\nprint(Dog.legs(), Dog(\"Bo\").name)",
+    "opts": [
+      "4 Bo",
+      "4",
+      "Error",
+      "Bo 4"
+    ]
+  },
+  {
+    "id": "cls-8",
+    "u": "cls",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "1 5",
+    "why": "Each object has its own self.x, so changing b doesn't change a.",
+    "hint": "Separate objects, separate data.",
+    "code": "class A:\n    def __init__(self):\n        self.x = 1\na = A()\nb = A()\nb.x = 5\nprint(a.x, b.x)",
+    "opts": [
+      "1 5",
+      "5 5",
+      "1 1",
+      "5 1"
+    ]
+  },
+  {
+    "id": "cls-9",
+    "u": "cls",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "['Al'] []",
+    "why": "default_factory=list gives each object its own new list.",
+    "hint": "Each team gets a fresh list.",
+    "code": "from dataclasses import dataclass, field\n@dataclass\nclass Team:\n    members: list = field(default_factory=list)\nt1 = Team(); t2 = Team()\nt1.members.append(\"Al\")\nprint(t1.members, t2.members)",
+    "opts": [
+      "['Al'] []",
+      "['Al'] ['Al']",
+      "[] []",
+      "Error"
+    ]
+  },
+  {
+    "id": "cls-10",
+    "u": "cls",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "Luna meow",
+    "why": "super().__init__ runs the parent's setup, so name is stored too.",
+    "hint": "super calls the parent.",
+    "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\nclass Cat(Animal):\n    def __init__(self, name):\n        super().__init__(name)\n        self.sound = \"meow\"\nc = Cat(\"Luna\")\nprint(c.name, c.sound)",
+    "opts": [
+      "Luna meow",
+      "Luna",
+      "meow",
+      "Error"
+    ]
+  },
+  {
+    "id": "cls-11",
+    "u": "cls",
+    "k": "fill",
+    "q": "Store name on the object",
+    "ans": "self.name",
+    "why": "self.name saves the value on this object.",
+    "hint": "Without self., it's just a local variable.",
+    "code": "def __init__(self, name):\n    ___ = name",
+    "chips": [
+      "self.name",
+      "name",
+      "self",
+      "cls.name"
+    ]
+  },
+  {
+    "id": "cls-12",
+    "u": "cls",
+    "k": "bug",
+    "q": "Tap the line with the bug",
+    "ans": "2",
+    "why": "__init__ is missing self as its first parameter.",
+    "hint": "Every instance method starts with self.",
+    "lines": [
+      "class Pet:",
+      "    def __init__(name):",
+      "        self.name = name"
+    ]
+  },
+  {
+    "id": "cls-13",
+    "u": "cls",
+    "k": "fill",
+    "q": "Make Python write __init__ and __repr__ for you",
+    "ans": "dataclass",
+    "why": "@dataclass generates __init__, __repr__ and __eq__.",
+    "hint": "Which decorator builds classes from fields?",
+    "code": "@___\nclass Book:\n    title: str",
+    "chips": [
+      "dataclass",
+      "property",
+      "classmethod",
+      "staticmethod"
+    ]
+  },
+  {
+    "id": "cls-14",
+    "u": "cls",
+    "k": "order",
+    "q": "Put the class in order",
+    "why": "Class line, __init__ storing the title, then __repr__.",
+    "hint": "Methods are indented inside the class.",
+    "lines": [
+      "class Book:",
+      "    def __init__(self, title):",
+      "        self.title = title",
+      "    def __repr__(self):",
+      "        return f\"Book({self.title!r})\""
+    ]
+  },
+  {
+    "id": "cls-15",
+    "u": "cls",
+    "k": "type",
+    "q": "Write the decorator that turns a method into a read-only attribute",
+    "ans": "@property",
+    "why": "@property lets you use obj.area instead of obj.area().",
+    "hint": "It starts with @.",
+    "accept": [
+      "property"
+    ]
+  },
+  {
+    "id": "cls-16",
+    "u": "cls",
+    "k": "mc",
+    "q": "In @classmethod, what is cls?",
+    "ans": "The class itself",
+    "why": "cls is the class, while self is one object of it.",
+    "hint": "c for class.",
+    "opts": [
+      "The class itself",
+      "The object instance",
+      "The parent module",
+      "Always None"
+    ]
+  }
+]
