@@ -1,0 +1,205 @@
+[
+  {
+    "id": "git-1",
+    "u": "git",
+    "k": "mc",
+    "q": "Which command shows changed, staged and untracked files?",
+    "ans": "git status",
+    "why": "status tells you what changed and what is staged.",
+    "hint": "When unsure, run this.",
+    "opts": [
+      "git status",
+      "git log",
+      "git push",
+      "git branch"
+    ]
+  },
+  {
+    "id": "git-2",
+    "u": "git",
+    "k": "mc",
+    "q": "Which command stages changes for the next commit?",
+    "ans": "git add",
+    "why": "add moves changes into the staging area.",
+    "hint": "Stage = add.",
+    "opts": [
+      "git add",
+      "git commit",
+      "git pull",
+      "git diff"
+    ]
+  },
+  {
+    "id": "git-3",
+    "u": "git",
+    "k": "mc",
+    "q": "Which command saves staged changes locally with a message?",
+    "ans": "git commit -m \"msg\"",
+    "why": "commit records a snapshot in your local repo.",
+    "hint": "Local snapshot.",
+    "opts": [
+      "git commit -m \"msg\"",
+      "git push",
+      "git add -m \"msg\"",
+      "git save"
+    ]
+  },
+  {
+    "id": "git-4",
+    "u": "git",
+    "k": "mc",
+    "q": "Which command sends your commits to the remote?",
+    "ans": "git push",
+    "why": "push uploads local commits.",
+    "hint": "Send = push.",
+    "opts": [
+      "git push",
+      "git pull",
+      "git commit",
+      "git fetch"
+    ]
+  },
+  {
+    "id": "git-5",
+    "u": "git",
+    "k": "mc",
+    "q": "Which command downloads remote changes and merges them in?",
+    "ans": "git pull",
+    "why": "pull = fetch + merge.",
+    "hint": "Receive = pull.",
+    "opts": [
+      "git pull",
+      "git push",
+      "git clone",
+      "git status"
+    ]
+  },
+  {
+    "id": "git-6",
+    "u": "git",
+    "k": "mc",
+    "q": "Which command shows unstaged changes line by line?",
+    "ans": "git diff",
+    "why": "diff shows what changed but isn't staged yet.",
+    "hint": "Compare.",
+    "opts": [
+      "git diff",
+      "git log",
+      "git show-all",
+      "git status"
+    ]
+  },
+  {
+    "id": "git-7",
+    "u": "git",
+    "k": "mc",
+    "q": "Which command lists past commits?",
+    "ans": "git log",
+    "why": "log shows commit history with messages.",
+    "hint": "History.",
+    "opts": [
+      "git log",
+      "git diff",
+      "git list",
+      "git history"
+    ]
+  },
+  {
+    "id": "git-8",
+    "u": "git",
+    "k": "mc",
+    "q": "Which command creates and switches to a new branch?",
+    "ans": "git switch -c feature",
+    "why": "switch -c creates the branch and switches to it.",
+    "hint": "-c for create.",
+    "opts": [
+      "git switch -c feature",
+      "git branch -d feature",
+      "git merge feature",
+      "git checkout main"
+    ]
+  },
+  {
+    "id": "git-9",
+    "u": "git",
+    "k": "mc",
+    "q": "What do these lines in a file mean?",
+    "ans": "A merge conflict to resolve",
+    "why": "Git shows both versions. Keep the right lines and delete the markers.",
+    "hint": "Two versions.",
+    "code": "<<<<<<< HEAD\nmy change\n======\ntheir change\n>>>>>>> feature",
+    "opts": [
+      "A merge conflict to resolve",
+      "A syntax error",
+      "A comment",
+      "The file is deleted"
+    ]
+  },
+  {
+    "id": "git-10",
+    "u": "git",
+    "k": "order",
+    "q": "Put the everyday Git steps in order",
+    "why": "Check, stage, commit, push.",
+    "hint": "See what's changed first.",
+    "lines": [
+      "git status",
+      "git add .",
+      "git commit -m \"Add pet loader\"",
+      "git push"
+    ]
+  },
+  {
+    "id": "git-11",
+    "u": "git",
+    "k": "bug",
+    "q": "Tap the step that is in the wrong place",
+    "ans": "2",
+    "why": "You must commit before you push. Push sends commits, and the change isn't committed yet.",
+    "hint": "Push sends commits.",
+    "lines": [
+      "git add .",
+      "git push",
+      "git commit -m \"Fix bug\""
+    ]
+  },
+  {
+    "id": "git-12",
+    "u": "git",
+    "k": "mc",
+    "q": "After resolving a merge conflict, what do you do?",
+    "ans": "git add the file, then git commit",
+    "why": "Adding marks the conflict resolved, and the commit finishes the merge.",
+    "hint": "Stage the fixed file.",
+    "opts": [
+      "git add the file, then git commit",
+      "Delete the branch",
+      "git pull again",
+      "Nothing"
+    ]
+  },
+  {
+    "id": "git-13",
+    "u": "git",
+    "k": "mc",
+    "q": "What does git clone do?",
+    "ans": "Copies a remote repo to your computer",
+    "why": "clone makes a local copy with history and remote set up.",
+    "hint": "First step on a new project.",
+    "opts": [
+      "Copies a remote repo to your computer",
+      "Copies one file",
+      "Creates a branch",
+      "Uploads commits"
+    ]
+  },
+  {
+    "id": "git-14",
+    "u": "git",
+    "k": "type",
+    "q": "Write the command that shows the current branch and changed files",
+    "ans": "git status",
+    "why": "status is the go-to overview command.",
+    "hint": "Starts with git."
+  }
+]

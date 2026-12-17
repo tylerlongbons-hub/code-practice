@@ -1,0 +1,199 @@
+[
+  {
+    "id": "mod-1",
+    "u": "mod",
+    "k": "mc",
+    "q": "What is __name__ when a file is run directly, like python report.py?",
+    "ans": "\"__main__\"",
+    "why": "Python sets __name__ to \"__main__\" in the file you run.",
+    "hint": "The guard checks for this.",
+    "opts": [
+      "\"__main__\"",
+      "\"report\"",
+      "\"__init__\"",
+      "None"
+    ]
+  },
+  {
+    "id": "mod-2",
+    "u": "mod",
+    "k": "mc",
+    "q": "What is __name__ inside a file that was imported?",
+    "ans": "The module's name",
+    "why": "Imported modules get their own name, so the __main__ guard does not run.",
+    "hint": "Importing is not running directly.",
+    "opts": [
+      "The module's name",
+      "\"__main__\"",
+      "\"__import__\"",
+      "Empty string"
+    ]
+  },
+  {
+    "id": "mod-3",
+    "u": "mod",
+    "k": "mc",
+    "q": "What does the __main__ guard do?",
+    "ans": "Runs main() only when the file is run directly",
+    "why": "It keeps demo or startup code from running when another file imports this one.",
+    "hint": "Think about importing vs running.",
+    "code": "if __name__ == \"__main__\":\n    main()",
+    "opts": [
+      "Runs main() only when the file is run directly",
+      "Runs main() on every import",
+      "Makes the file a package",
+      "Imports main"
+    ]
+  },
+  {
+    "id": "mod-4",
+    "u": "mod",
+    "k": "mc",
+    "q": "What does an empty __init__.py do?",
+    "ans": "Marks the folder as a package",
+    "why": "It tells Python the folder is a package whose modules can be imported.",
+    "hint": "Package marker.",
+    "opts": [
+      "Marks the folder as a package",
+      "Runs the program",
+      "Lists dependencies",
+      "Nothing at all, ever"
+    ]
+  },
+  {
+    "id": "mod-5",
+    "u": "mod",
+    "k": "mc",
+    "q": "What does the dot mean?",
+    "ans": "Import models from the same package",
+    "why": "A leading dot is a relative import inside the package.",
+    "hint": "Relative import.",
+    "code": "from .models import Book",
+    "opts": [
+      "Import models from the same package",
+      "Import the parent package",
+      "Import from the current folder on disk always",
+      "It's a typo"
+    ]
+  },
+  {
+    "id": "mod-6",
+    "u": "mod",
+    "k": "mc",
+    "q": "Why does this fail?",
+    "ans": "The file was run directly, so Python doesn't see it as part of a package",
+    "why": "Run it as a module instead: python -m pkg.report from the folder above pkg.",
+    "hint": "\"no known parent package\"",
+    "code": "python pkg/report.py\nImportError: attempted relative\nimport with no known parent package",
+    "opts": [
+      "The file was run directly, so Python doesn't see it as part of a package",
+      "The dot should be two dots",
+      "__init__.py is missing",
+      "models.py has an error"
+    ]
+  },
+  {
+    "id": "mod-7",
+    "u": "mod",
+    "k": "mc",
+    "q": "Where do you run this, and what does it mean?",
+    "ans": "From the folder that contains pkg; runs pkg/report.py as part of the package",
+    "why": "-m runs a module by name, so relative imports know their package.",
+    "hint": "-m means module.",
+    "code": "python -m pkg.report",
+    "opts": [
+      "From the folder that contains pkg; runs pkg/report.py as part of the package",
+      "Inside pkg; runs report.py directly",
+      "Anywhere; installs pkg",
+      "From pkg; deletes report"
+    ]
+  },
+  {
+    "id": "mod-8",
+    "u": "mod",
+    "k": "fill",
+    "q": "Complete the guard",
+    "ans": "\"__main__\"",
+    "why": "Compare with the string \"__main__\".",
+    "hint": "The string has double underscores.",
+    "code": "if __name__ == ___:\n    main()",
+    "chips": [
+      "\"__main__\"",
+      "'__main__'",
+      "__main__"
+    ]
+  },
+  {
+    "id": "mod-9",
+    "u": "mod",
+    "k": "bug",
+    "q": "Tap the line that breaks when report.py runs with python -m pkg.report",
+    "ans": "2",
+    "why": "Line 2 should be relative: from .models import Book. Without the dot, Python looks for a top-level models.",
+    "hint": "Which import is missing a dot?",
+    "lines": [
+      "# pkg/report.py",
+      "from models import Book",
+      "from .parsing import parse"
+    ]
+  },
+  {
+    "id": "mod-10",
+    "u": "mod",
+    "k": "order",
+    "q": "Put the package setup in order",
+    "why": "Make the folder, mark it as a package, add modules, then import between them.",
+    "hint": "The package folder comes first.",
+    "lines": [
+      "mkdir pkg",
+      "touch pkg/__init__.py",
+      "create pkg/models.py",
+      "create pkg/report.py with from .models import ..."
+    ]
+  },
+  {
+    "id": "mod-11",
+    "u": "mod",
+    "k": "mc",
+    "q": "What does import math give you?",
+    "ans": "The math module, used as math.sqrt",
+    "why": "import module gives the module object; use dot access for its names.",
+    "hint": "math.sqrt(9)",
+    "opts": [
+      "The math module, used as math.sqrt",
+      "Only sqrt",
+      "A copy of your file",
+      "Nothing unless installed with pip"
+    ]
+  },
+  {
+    "id": "mod-12",
+    "u": "mod",
+    "k": "mc",
+    "q": "What does from math import sqrt let you do?",
+    "ans": "Call sqrt(9) directly",
+    "why": "It puts the name sqrt straight into your file.",
+    "hint": "No module prefix needed.",
+    "opts": [
+      "Call sqrt(9) directly",
+      "Call math.sqrt only",
+      "Import everything",
+      "Rename math"
+    ]
+  },
+  {
+    "id": "mod-13",
+    "u": "mod",
+    "k": "mc",
+    "q": "A module is...",
+    "ans": "A single .py file",
+    "why": "A package is a folder of modules, usually with __init__.py.",
+    "hint": "One file vs a folder.",
+    "opts": [
+      "A single .py file",
+      "A folder of files only",
+      "A function",
+      "A class"
+    ]
+  }
+]

@@ -1,0 +1,375 @@
+[
+  {
+    "id": "comp-1",
+    "u": "comp",
+    "k": "fill",
+    "q": "Pick the missing word",
+    "ans": "for",
+    "why": "The for comes right after the expression you want.",
+    "hint": "Say it: what I want, for each thing, in the collection.",
+    "code": "squares = [x * x ___ x in nums]",
+    "chips": [
+      "for",
+      "in",
+      "if",
+      "while"
+    ]
+  },
+  {
+    "id": "comp-2",
+    "u": "comp",
+    "k": "fill",
+    "q": "Keep only even numbers",
+    "ans": "if",
+    "why": "A filter is an if at the end of the comprehension.",
+    "hint": "Which word starts a condition?",
+    "code": "evens = [n for n in nums ___ n % 2 == 0]",
+    "chips": [
+      "if",
+      "for",
+      "when",
+      "else"
+    ]
+  },
+  {
+    "id": "comp-3",
+    "u": "comp",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[2, 3, 4]",
+    "why": "Each n gets 1 added, so 1, 2, 3 become 2, 3, 4.",
+    "hint": "Do the math on the first item: 1 + 1.",
+    "code": "nums = [1, 2, 3]\nprint([n + 1 for n in nums])",
+    "opts": [
+      "[2, 3, 4]",
+      "[1, 2, 3]",
+      "[1, 2, 3, 4]",
+      "[6]"
+    ]
+  },
+  {
+    "id": "comp-4",
+    "u": "comp",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[2, 4]",
+    "why": "n % 2 == 0 is true for even numbers, so only 2 and 4 stay.",
+    "hint": "% 2 == 0 means even.",
+    "code": "print([n for n in [1, 2, 3, 4] if n % 2 == 0])",
+    "opts": [
+      "[2, 4]",
+      "[1, 3]",
+      "[0, 0, 1, 1]",
+      "[2, 4, 6]"
+    ]
+  },
+  {
+    "id": "comp-5",
+    "u": "comp",
+    "k": "type",
+    "q": "Write a list comprehension: the square of each x in nums (store it in result)",
+    "ans": "result = [x * x for x in nums]",
+    "why": "Loop first: result = [], for x in nums, append x * x. Then move x * x to the front.",
+    "hint": "Start with [what I want] ...",
+    "accept": [
+      "result=[x**2 for x in nums]",
+      "[x * x for x in nums]",
+      "[x**2 for x in nums]",
+      "result = [x**2 for x in nums]"
+    ]
+  },
+  {
+    "id": "comp-6",
+    "u": "comp",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "{'cat': 3, 'dog': 3}",
+    "why": "key: value builds a dict. Each word maps to its length.",
+    "hint": "Curly braces with a colon make a dict.",
+    "code": "print({w: len(w) for w in [\"cat\", \"dog\"]})",
+    "opts": [
+      "{'cat': 3, 'dog': 3}",
+      "{'cat': 3, 'dog': 2}",
+      "[3, 3]",
+      "{'cat', 'dog'}"
+    ]
+  },
+  {
+    "id": "comp-7",
+    "u": "comp",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "['a', 'b', 'n']",
+    "why": "A set drops duplicates, and sorted() returns a sorted list.",
+    "hint": "Sets keep each value once.",
+    "code": "print(sorted({c for c in \"banana\"}))",
+    "opts": [
+      "['a', 'b', 'n']",
+      "['b', 'a', 'n', 'a', 'n', 'a']",
+      "{'a', 'b', 'n'}",
+      "['a', 'n', 'b']"
+    ]
+  },
+  {
+    "id": "comp-8",
+    "u": "comp",
+    "k": "fill",
+    "q": "Build a dict: word to its length",
+    "ans": ":",
+    "why": "A dict comprehension needs key: value before the for.",
+    "hint": "Dicts separate key and value with a colon.",
+    "code": "lengths = {w___len(w) for w in words}",
+    "chips": [
+      ":",
+      ",",
+      "=",
+      "->"
+    ]
+  },
+  {
+    "id": "comp-9",
+    "u": "comp",
+    "k": "fill",
+    "q": "Make a set of lengths",
+    "ans": "{",
+    "why": "Curly braces with a single value make a set comprehension.",
+    "hint": "Which bracket makes a set?",
+    "code": "sizes = ___len(w) for w in words}",
+    "chips": [
+      "{",
+      "[",
+      "(",
+      "<"
+    ]
+  },
+  {
+    "id": "comp-10",
+    "u": "comp",
+    "k": "mc",
+    "q": "Where does the if/else choice go when you want a value for every item?",
+    "ans": "Before the for",
+    "why": "A filter if goes at the end. An if/else that picks a value goes at the front, as the expression.",
+    "hint": "Look at where \"big\" if ... sits.",
+    "code": "[\"big\" if n > 3 else \"small\" for n in nums]",
+    "opts": [
+      "Before the for",
+      "After the for",
+      "After the list",
+      "It can't be done"
+    ]
+  },
+  {
+    "id": "comp-11",
+    "u": "comp",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "['odd', 'even']",
+    "why": "1 is odd, 2 is even. Every item produces a value because there is an else.",
+    "hint": "Start with n = 1.",
+    "code": "print([\"even\" if n % 2 == 0 else \"odd\" for n in [1, 2]])",
+    "opts": [
+      "['odd', 'even']",
+      "['even', 'odd']",
+      "[False, True]",
+      "['odd']"
+    ]
+  },
+  {
+    "id": "comp-12",
+    "u": "comp",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "['CAT', 'DOG', 'OWL']",
+    "why": "All three have length 3, and each gets uppercased.",
+    "hint": "Count the letters in owl.",
+    "code": "pets = [\"cat\", \"dog\", \"owl\"]\nprint([p.upper() for p in pets if len(p) == 3])",
+    "opts": [
+      "['CAT', 'DOG', 'OWL']",
+      "['CAT', 'DOG']",
+      "['cat', 'dog', 'owl']",
+      "['OWL']"
+    ]
+  },
+  {
+    "id": "comp-13",
+    "u": "comp",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[0, 1, 4, 9]",
+    "why": "range(4) gives 0, 1, 2, 3. Squared: 0, 1, 4, 9.",
+    "hint": "range(4) starts at 0 and stops before 4.",
+    "code": "print([x * x for x in range(4)])",
+    "opts": [
+      "[0, 1, 4, 9]",
+      "[1, 4, 9, 16]",
+      "[0, 1, 2, 3]",
+      "[0, 2, 4, 6]"
+    ]
+  },
+  {
+    "id": "comp-14",
+    "u": "comp",
+    "k": "order",
+    "q": "Put the loop in order (it builds squares)",
+    "why": "Start the empty list, loop over nums, then append each square.",
+    "hint": "The list must exist before you append to it.",
+    "lines": [
+      "squares = []",
+      "for x in nums:",
+      "    squares.append(x * x)"
+    ]
+  },
+  {
+    "id": "comp-15",
+    "u": "comp",
+    "k": "bug",
+    "q": "Tap the line with the bug",
+    "ans": "4",
+    "why": "The last line is missing the loop variable: [x for x in nums].",
+    "hint": "Read the comprehension out loud: x for ... in nums.",
+    "lines": [
+      "result = []",
+      "for x in nums:",
+      "    result.append(x)",
+      "result = [x for in nums]"
+    ]
+  },
+  {
+    "id": "comp-16",
+    "u": "comp",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "{'go': 9, 'uno': 5}",
+    "why": "The if keeps only pairs whose value is above 3.",
+    "hint": "Which values are bigger than 3?",
+    "code": "games = {\"chess\": 2, \"go\": 9, \"uno\": 5}\nprint({k: v for k, v in games.items() if v > 3})",
+    "opts": [
+      "{'go': 9, 'uno': 5}",
+      "{'chess': 2}",
+      "{'chess': 2, 'go': 9, 'uno': 5}",
+      "[9, 5]"
+    ]
+  },
+  {
+    "id": "comp-17",
+    "u": "comp",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[11, 22]",
+    "why": "zip pairs 1 with 10 and 2 with 20, then each pair is added.",
+    "hint": "1 + 10 = ?",
+    "code": "print([a + b for a, b in zip([1, 2], [10, 20])])",
+    "opts": [
+      "[11, 22]",
+      "[1, 2, 10, 20]",
+      "[(1, 10), (2, 20)]",
+      "[31]"
+    ]
+  },
+  {
+    "id": "comp-18",
+    "u": "comp",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[[2], [3]]",
+    "why": "The inner comprehension filters each row, and the outer one collects the rows.",
+    "hint": "Filter [1, 2] first.",
+    "code": "print([[x for x in row if x > 1] for row in [[1, 2], [3, 0]]])",
+    "opts": [
+      "[[2], [3]]",
+      "[[1, 2], [3, 0]]",
+      "[2, 3]",
+      "[[2], [3], [0]]"
+    ]
+  },
+  {
+    "id": "comp-19",
+    "u": "comp",
+    "k": "type",
+    "q": "Write a list comprehension of the words in words that are longer than 3 letters",
+    "ans": "[w for w in words if len(w) > 3]",
+    "why": "Keep each word, loop over words, and filter with if len(w) > 3 at the end.",
+    "hint": "[what I want] for [thing] in [collection] if [keep it?]",
+    "accept": [
+      "[word for word in words if len(word) > 3]"
+    ]
+  },
+  {
+    "id": "comp-20",
+    "u": "comp",
+    "k": "fill",
+    "q": "Two blanks: keep names starting with \"a\"",
+    "ans": "for;;if",
+    "why": "for loops, if filters.",
+    "hint": "First blank loops, second blank filters.",
+    "code": "a_names = [name ___ name in names ___ name.startswith(\"a\")]",
+    "chips": [
+      "for",
+      "in",
+      "if",
+      "else"
+    ]
+  },
+  {
+    "id": "comp-21",
+    "u": "comp",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "['Dune']",
+    "why": "Only \"Dune\" starts with D.",
+    "hint": "Check each title's first letter.",
+    "code": "books = [\"Dune\", \"It\", \"Emma\"]\nprint([b for b in books if b.startswith(\"D\")])",
+    "opts": [
+      "['Dune']",
+      "['Dune', 'Emma']",
+      "['It']",
+      "[]"
+    ]
+  },
+  {
+    "id": "comp-22",
+    "u": "comp",
+    "k": "fill",
+    "q": "Dict made from two lists",
+    "ans": "zip",
+    "why": "zip(keys, vals) gives (key, value) pairs to unpack.",
+    "hint": "Which function pairs two lists together?",
+    "code": "pairs = {k: v for k, v in ___(keys, vals)}",
+    "chips": [
+      "zip",
+      "enumerate",
+      "range",
+      "items"
+    ]
+  },
+  {
+    "id": "comp-23",
+    "u": "comp",
+    "k": "order",
+    "q": "Put these in order to build a dict comprehension",
+    "why": "Loop version first, then the comprehension with w: len(w) moved to the front.",
+    "hint": "The comprehension is the last step.",
+    "lines": [
+      "lengths = {}",
+      "for w in words:",
+      "    lengths[w] = len(w)",
+      "lengths = {w: len(w) for w in words}"
+    ]
+  },
+  {
+    "id": "comp-24",
+    "u": "comp",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[1, 2, 3]",
+    "why": "split() gives ['a', 'bb', 'ccc'], and len gives 1, 2, 3.",
+    "hint": "Split first, then measure.",
+    "code": "print([len(w) for w in \"a bb ccc\".split()])",
+    "opts": [
+      "[1, 2, 3]",
+      "['a', 'bb', 'ccc']",
+      "[1, 2, 3, 6]",
+      "6"
+    ]
+  }
+]

@@ -1,0 +1,283 @@
+[
+  {
+    "id": "fstr-1",
+    "u": "fstr",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "|Mia   |",
+    "why": "< means left align, so Mia sits on the left and 3 spaces fill the rest of the 6 boxes.",
+    "hint": "< points left.",
+    "code": "name = \"Mia\"\nprint(f\"|{name:<6}|\")",
+    "opts": [
+      "|Mia   |",
+      "|   Mia|",
+      "| Mia  |",
+      "|Mia|"
+    ]
+  },
+  {
+    "id": "fstr-2",
+    "u": "fstr",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "|  3.50|",
+    "why": ".2f shows 3.50 (4 characters), and > pushes it right in 6 boxes, so 2 spaces come first.",
+    "hint": "> points right, .2f means 2 decimals.",
+    "code": "print(f\"|{3.5:>6.2f}|\")",
+    "opts": [
+      "|  3.50|",
+      "|3.50  |",
+      "|  3.5|",
+      "|3.5000|"
+    ]
+  },
+  {
+    "id": "fstr-3",
+    "u": "fstr",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "|  hi  |",
+    "why": "^ centers. \"hi\" is 2 wide in 6 boxes, so 2 spaces go on each side.",
+    "hint": "^ centers.",
+    "code": "print(f\"|{'hi':^6}|\")",
+    "opts": [
+      "|  hi  |",
+      "|hi    |",
+      "|    hi|",
+      "| hi   |"
+    ]
+  },
+  {
+    "id": "fstr-4",
+    "u": "fstr",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "1,234.50",
+    "why": "The comma adds thousands separators and .2f gives 2 decimals.",
+    "hint": ", is the thousands separator.",
+    "code": "print(f\"{1234.5:,.2f}\")",
+    "opts": [
+      "1,234.50",
+      "1234.50",
+      "1,234.5",
+      "1.234,50"
+    ]
+  },
+  {
+    "id": "fstr-5",
+    "u": "fstr",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "'cat'",
+    "why": "!r uses repr(), which shows strings with quotes.",
+    "hint": "r stands for repr.",
+    "code": "print(f\"{'cat'!r}\")",
+    "opts": [
+      "'cat'",
+      "cat",
+      "\"cat!\"",
+      "!cat"
+    ]
+  },
+  {
+    "id": "fstr-6",
+    "u": "fstr",
+    "k": "fill",
+    "q": "Left-align name in 10 boxes",
+    "ans": ":<",
+    "why": "value, colon, align, width. Left is <.",
+    "hint": "Colon first, then the arrow.",
+    "code": "print(f\"|{name___10}|\")",
+    "chips": [
+      ":<",
+      ":>",
+      "<",
+      ">"
+    ]
+  },
+  {
+    "id": "fstr-7",
+    "u": "fstr",
+    "k": "fill",
+    "q": "Right-align price, 8 boxes, 2 decimals",
+    "ans": ">8.2f",
+    "why": "Order: align >, width 8, .2f.",
+    "hint": "Right arrow, width, dot, precision, type.",
+    "code": "print(f\"|{price:___}|\")",
+    "chips": [
+      ">8.2f",
+      "8.2f>",
+      ">.2f8",
+      "<8.2f"
+    ]
+  },
+  {
+    "id": "fstr-8",
+    "u": "fstr",
+    "k": "mc",
+    "q": "Inside f\"{x:>8.2f}\", what is the order after the colon?",
+    "ans": "align, width, .precision, type",
+    "why": "Remember: colon, align (>), width (8), .precision (.2), type (f).",
+    "hint": "The arrow comes right after the colon.",
+    "opts": [
+      "align, width, .precision, type",
+      "width, align, type, .precision",
+      ".precision, align, width",
+      "type, width, align"
+    ]
+  },
+  {
+    "id": "fstr-9",
+    "u": "fstr",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "|  7|",
+    "why": "> right-aligns 7 in 3 boxes, so 2 spaces come before it.",
+    "hint": "> means right.",
+    "code": "print(f\"|{7:>3}|\")",
+    "opts": [
+      "|  7|",
+      "|7  |",
+      "| 7 |",
+      "|007|"
+    ]
+  },
+  {
+    "id": "fstr-10",
+    "u": "fstr",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "|ok  |",
+    "why": "< left-aligns, so the 2 padding spaces go after \"ok\".",
+    "hint": "< means left.",
+    "code": "print(f\"|{'ok':<4}|\")",
+    "opts": [
+      "|ok  |",
+      "|  ok|",
+      "| ok |",
+      "|ok|"
+    ]
+  },
+  {
+    "id": "fstr-11",
+    "u": "fstr",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "25.6%",
+    "why": "% multiplies by 100 and adds a % sign. .1 means 1 decimal.",
+    "hint": "Percent multiplies by 100.",
+    "code": "x = 0.256\nprint(f\"{x:.1%}\")",
+    "opts": [
+      "25.6%",
+      "0.3%",
+      "0.256%",
+      "26%"
+    ]
+  },
+  {
+    "id": "fstr-12",
+    "u": "fstr",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "00042",
+    "why": "A 0 before the width pads with zeros up to width 5.",
+    "hint": "Zero-padding puts zeros in front.",
+    "code": "print(f\"{42:05}\")",
+    "opts": [
+      "00042",
+      "42000",
+      "42",
+      "000042"
+    ]
+  },
+  {
+    "id": "fstr-13",
+    "u": "fstr",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "3.14",
+    "why": ".2f rounds to 2 decimal places.",
+    "hint": "Look at the third decimal to round.",
+    "code": "pi = 3.14159\nprint(f\"{pi:.2f}\")",
+    "opts": [
+      "3.14",
+      "3.14159",
+      "3.1",
+      "3.142"
+    ]
+  },
+  {
+    "id": "fstr-14",
+    "u": "fstr",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "ff",
+    "why": "x formats an integer as hexadecimal. 255 is ff.",
+    "hint": "x means hex.",
+    "code": "print(f\"{255:x}\")",
+    "opts": [
+      "ff",
+      "255",
+      "FF0",
+      "11111111"
+    ]
+  },
+  {
+    "id": "fstr-15",
+    "u": "fstr",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "n=5",
+    "why": "The = after the expression prints its text and its value, great for debugging.",
+    "hint": "The = is kept in the output.",
+    "code": "n = 5\nprint(f\"{n=}\")",
+    "opts": [
+      "n=5",
+      "5",
+      "n",
+      "=5"
+    ]
+  },
+  {
+    "id": "fstr-16",
+    "u": "fstr",
+    "k": "bug",
+    "q": "Tap the line with the bug",
+    "ans": "2",
+    "why": "Line 2 is missing the colon. It should be f\"|{name:<10}|\".",
+    "hint": "Without a colon, < is a less-than comparison.",
+    "lines": [
+      "name = \"Bo\"",
+      "print(f\"|{name<10}|\")",
+      "print(f\"|{name:>10}|\")"
+    ]
+  },
+  {
+    "id": "fstr-17",
+    "u": "fstr",
+    "k": "type",
+    "q": "Write an f-string that centers title in 20 boxes",
+    "ans": "f\"{title:^20}\"",
+    "why": "value, colon, ^ for center, width 20.",
+    "hint": "Which symbol means center?",
+    "accept": [
+      "f'{title:^20}'"
+    ]
+  },
+  {
+    "id": "fstr-18",
+    "u": "fstr",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "|   -2.5|",
+    "why": "-2.5 is 4 characters, width 7, so 3 spaces pad on the left.",
+    "hint": "Count the characters in -2.5.",
+    "code": "print(f\"|{-2.5:>7.1f}|\")",
+    "opts": [
+      "|   -2.5|",
+      "|-2.5   |",
+      "|  -2.5|",
+      "|   -2.50|"
+    ]
+  }
+]

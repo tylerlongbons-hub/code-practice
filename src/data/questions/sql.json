@@ -1,0 +1,251 @@
+[
+  {
+    "id": "sql-1",
+    "u": "sql",
+    "k": "mc",
+    "q": "pets: Rex dog 5, Luna cat 2, Milo cat 7, Kiwi bird 1. What rows come back?",
+    "ans": "Luna, Milo",
+    "why": "Only cats, sorted by name: Luna before Milo.",
+    "hint": "Filter cats, sort names.",
+    "code": "SELECT name FROM pets\nWHERE kind = 'cat'\nORDER BY name;",
+    "opts": [
+      "Luna, Milo",
+      "Milo, Luna",
+      "Rex, Luna, Milo, Kiwi",
+      "Luna"
+    ]
+  },
+  {
+    "id": "sql-2",
+    "u": "sql",
+    "k": "mc",
+    "q": "Same pets table (4 rows). What comes back?",
+    "ans": "4",
+    "why": "COUNT(*) counts rows.",
+    "hint": "How many pets?",
+    "code": "SELECT COUNT(*) FROM pets;",
+    "opts": [
+      "4",
+      "3",
+      "15",
+      "1"
+    ]
+  },
+  {
+    "id": "sql-3",
+    "u": "sql",
+    "k": "mc",
+    "q": "Same pets table. What comes back?",
+    "ans": "bird 1, cat 2, dog 1",
+    "why": "One row per kind, with how many pets of that kind.",
+    "hint": "Group by kind.",
+    "code": "SELECT kind, COUNT(*)\nFROM pets\nGROUP BY kind\nORDER BY kind;",
+    "opts": [
+      "bird 1, cat 2, dog 1",
+      "cat 2",
+      "bird 1, cat 1, dog 1",
+      "4"
+    ]
+  },
+  {
+    "id": "sql-4",
+    "u": "sql",
+    "k": "mc",
+    "q": "Same pets table. What comes back?",
+    "ans": "Milo, Rex",
+    "why": "DESC puts oldest first: Milo 7, Rex 5, then LIMIT 2.",
+    "hint": "Oldest first.",
+    "code": "SELECT name FROM pets\nORDER BY age DESC\nLIMIT 2;",
+    "opts": [
+      "Milo, Rex",
+      "Kiwi, Luna",
+      "Rex, Milo",
+      "Milo, Rex, Luna"
+    ]
+  },
+  {
+    "id": "sql-5",
+    "u": "sql",
+    "k": "mc",
+    "q": "Same pets table. What comes back?",
+    "ans": "9",
+    "why": "Cats are Luna 2 and Milo 7: 2 + 7 = 9.",
+    "hint": "Add the cats' ages.",
+    "code": "SELECT SUM(age) FROM pets\nWHERE kind = 'cat';",
+    "opts": [
+      "9",
+      "15",
+      "2",
+      "7"
+    ]
+  },
+  {
+    "id": "sql-6",
+    "u": "sql",
+    "k": "mc",
+    "q": "pet_owner links pets to owners: Rex-Al, Luna-Al, Milo-Bo. What comes back?",
+    "ans": "Luna Al, Milo Bo, Rex Al",
+    "why": "An inner JOIN keeps only rows with a match, so Kiwi (no owner) is left out. Sorted by pet name.",
+    "hint": "Kiwi has no owner link.",
+    "code": "SELECT p.name, o.name\nFROM pets p\nJOIN pet_owner po ON p.id = po.pet_id\nJOIN owners o ON o.id = po.owner_id\nORDER BY p.name;",
+    "opts": [
+      "Luna Al, Milo Bo, Rex Al",
+      "Rex Al, Luna Al, Milo Bo, Kiwi",
+      "Luna Al, Milo Bo",
+      "Kiwi none"
+    ]
+  },
+  {
+    "id": "sql-7",
+    "u": "sql",
+    "k": "mc",
+    "q": "Same pets table. What comes back?",
+    "ans": "bird, cat, dog",
+    "why": "DISTINCT removes duplicate values.",
+    "hint": "Unique kinds.",
+    "code": "SELECT DISTINCT kind FROM pets\nORDER BY kind;",
+    "opts": [
+      "bird, cat, dog",
+      "bird, cat, cat, dog",
+      "cat",
+      "4"
+    ]
+  },
+  {
+    "id": "sql-8",
+    "u": "sql",
+    "k": "mc",
+    "q": "Same pets table. What comes back?",
+    "ans": "Milo",
+    "why": "% matches anything after M, so names starting with M.",
+    "hint": "Starts with M.",
+    "code": "SELECT name FROM pets\nWHERE name LIKE 'M%';",
+    "opts": [
+      "Milo",
+      "Milo, Luna",
+      "Rex",
+      "none"
+    ]
+  },
+  {
+    "id": "sql-9",
+    "u": "sql",
+    "k": "mc",
+    "q": "Same pets table. What comes back?",
+    "ans": "cat 4.5",
+    "why": "HAVING filters groups. Only cats have more than one pet: (2 + 7) / 2 = 4.5.",
+    "hint": "Which group has more than 1?",
+    "code": "SELECT kind, AVG(age)\nFROM pets\nGROUP BY kind\nHAVING COUNT(*) > 1;",
+    "opts": [
+      "cat 4.5",
+      "cat 2",
+      "cat 4.5, dog 5",
+      "all kinds"
+    ]
+  },
+  {
+    "id": "sql-10",
+    "u": "sql",
+    "k": "mc",
+    "q": "Same pets table. What comes back?",
+    "ans": "Luna, Rex",
+    "why": "BETWEEN includes both ends: Luna 2 and Rex 5.",
+    "hint": "Inclusive ends.",
+    "code": "SELECT name FROM pets\nWHERE age BETWEEN 2 AND 5\nORDER BY age;",
+    "opts": [
+      "Luna, Rex",
+      "Luna, Rex, Milo",
+      "Rex",
+      "Kiwi, Luna"
+    ]
+  },
+  {
+    "id": "sql-11",
+    "u": "sql",
+    "k": "fill",
+    "q": "Filter rows",
+    "ans": "WHERE",
+    "why": "WHERE filters rows before grouping.",
+    "hint": "Which keyword filters?",
+    "code": "SELECT name FROM pets\n___ kind = 'dog';",
+    "chips": [
+      "WHERE",
+      "HAVING",
+      "IF",
+      "WHEN"
+    ]
+  },
+  {
+    "id": "sql-12",
+    "u": "sql",
+    "k": "fill",
+    "q": "Sort results",
+    "ans": "BY",
+    "why": "ORDER BY column.",
+    "hint": "Two-word clause.",
+    "code": "SELECT name FROM pets\nORDER ___ age DESC;",
+    "chips": [
+      "BY",
+      "WITH",
+      "ON",
+      "IN"
+    ]
+  },
+  {
+    "id": "sql-13",
+    "u": "sql",
+    "k": "bug",
+    "q": "Tap the line with the bug",
+    "ans": "3",
+    "why": "WHERE can't use aggregates. Filter groups with HAVING COUNT(*) > 1 after GROUP BY.",
+    "hint": "Aggregates go with HAVING.",
+    "lines": [
+      "SELECT kind, COUNT(*)",
+      "FROM pets",
+      "WHERE COUNT(*) > 1",
+      "GROUP BY kind;"
+    ]
+  },
+  {
+    "id": "sql-14",
+    "u": "sql",
+    "k": "order",
+    "q": "Put the query clauses in order",
+    "why": "SELECT, FROM, WHERE, GROUP BY, ORDER BY.",
+    "hint": "Filter rows before grouping.",
+    "lines": [
+      "SELECT kind, COUNT(*)",
+      "FROM pets",
+      "WHERE age > 1",
+      "GROUP BY kind",
+      "ORDER BY kind;"
+    ]
+  },
+  {
+    "id": "sql-15",
+    "u": "sql",
+    "k": "mc",
+    "q": "Which statement changes existing rows?",
+    "ans": "UPDATE pets SET age = 3 WHERE name = 'Luna'",
+    "why": "UPDATE changes rows, INSERT adds, DELETE removes.",
+    "hint": "Change = update.",
+    "opts": [
+      "UPDATE pets SET age = 3 WHERE name = 'Luna'",
+      "INSERT INTO pets VALUES (...)",
+      "DELETE FROM pets",
+      "SELECT * FROM pets"
+    ]
+  },
+  {
+    "id": "sql-16",
+    "u": "sql",
+    "k": "type",
+    "q": "Write SQL to delete every row in pets where kind is 'bird'",
+    "ans": "DELETE FROM pets WHERE kind = 'bird'",
+    "why": "DELETE FROM table WHERE condition. Don't forget WHERE, or every row goes.",
+    "hint": "Start with DELETE FROM.",
+    "accept": [
+      "DELETE FROM pets WHERE kind = 'bird';"
+    ]
+  }
+]

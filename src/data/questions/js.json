@@ -1,0 +1,256 @@
+[
+  {
+    "id": "js-1",
+    "u": "js",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[ 2, 4, 6 ]",
+    "why": "map returns a new array with the function applied to each item.",
+    "hint": "Double each.",
+    "code": "console.log([1, 2, 3].map(x => x * 2));",
+    "opts": [
+      "[ 2, 4, 6 ]",
+      "[1, 2, 3]",
+      "6",
+      "[ 2, 4 ]"
+    ]
+  },
+  {
+    "id": "js-2",
+    "u": "js",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[ 2, 4 ]",
+    "why": "filter keeps items where the function returns true.",
+    "hint": "Even numbers.",
+    "code": "console.log([1, 2, 3, 4].filter(x => x % 2 === 0));",
+    "opts": [
+      "[ 2, 4 ]",
+      "[ 1, 3 ]",
+      "[2, 4, 6]",
+      "true"
+    ]
+  },
+  {
+    "id": "js-3",
+    "u": "js",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "true false",
+    "why": "== converts types before comparing, === does not.",
+    "hint": "Strict equality checks type too.",
+    "code": "console.log(1 == \"1\", 1 === \"1\");",
+    "opts": [
+      "true false",
+      "true true",
+      "false false",
+      "false true"
+    ]
+  },
+  {
+    "id": "js-4",
+    "u": "js",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "Hi Mia!",
+    "why": "+ joins strings. Template literals do the same with backticks: console.log(`Hi ${name}!`) prints Hi Mia! too.",
+    "hint": "+ joins strings.",
+    "code": "const name = \"Mia\";\nconsole.log(\"Hi \" + name + \"!\");",
+    "opts": [
+      "Hi Mia!",
+      "Hi name!",
+      "Mia Hi!",
+      "Error"
+    ]
+  },
+  {
+    "id": "js-5",
+    "u": "js",
+    "k": "mc",
+    "q": "Can you reassign it?",
+    "ans": "No, it throws a TypeError",
+    "why": "const can't be reassigned. let can.",
+    "hint": "const = constant.",
+    "code": "const pet = \"cat\";\npet = \"dog\";",
+    "opts": [
+      "No, it throws a TypeError",
+      "Yes",
+      "Only inside functions",
+      "It becomes \"catdog\""
+    ]
+  },
+  {
+    "id": "js-6",
+    "u": "js",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "object",
+    "why": "A long-standing JavaScript quirk: typeof null is \"object\".",
+    "hint": "Famous quirk.",
+    "code": "console.log(typeof null);",
+    "opts": [
+      "object",
+      "null",
+      "undefined",
+      "boolean"
+    ]
+  },
+  {
+    "id": "js-7",
+    "u": "js",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "53 2",
+    "why": "+ with a string joins text. - converts the string to a number.",
+    "hint": "Plus joins strings.",
+    "code": "console.log(\"5\" + 3, \"5\" - 3);",
+    "opts": [
+      "53 2",
+      "8 2",
+      "53 53",
+      "8 8"
+    ]
+  },
+  {
+    "id": "js-8",
+    "u": "js",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "6",
+    "why": "reduce combines items into one value, starting from 0.",
+    "hint": "Add them up.",
+    "code": "console.log([1, 2, 3].reduce((a, b) => a + b, 0));",
+    "opts": [
+      "6",
+      "[1, 2, 3]",
+      "0",
+      "123"
+    ]
+  },
+  {
+    "id": "js-9",
+    "u": "js",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "true -1",
+    "why": "includes returns a boolean. indexOf returns -1 when not found.",
+    "hint": "Not found = -1.",
+    "code": "console.log([1, 2].includes(2), [\"a\", \"b\"].indexOf(\"c\"));",
+    "opts": [
+      "true -1",
+      "true 0",
+      "false -1",
+      "true undefined"
+    ]
+  },
+  {
+    "id": "js-10",
+    "u": "js",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "cat cat",
+    "why": "Dot and bracket access both read the property.",
+    "hint": "Same value.",
+    "code": "const o = {pet: \"cat\"};\nconsole.log(o.pet, o[\"pet\"]);",
+    "opts": [
+      "cat cat",
+      "cat undefined",
+      "undefined cat",
+      "pet pet"
+    ]
+  },
+  {
+    "id": "js-11",
+    "u": "js",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "false true true",
+    "why": "Empty string is falsy. \"0\" is non-empty, and arrays are always truthy.",
+    "hint": "Empty array is truthy in JS.",
+    "code": "console.log(Boolean(\"\"), Boolean(\"0\"), Boolean([]));",
+    "opts": [
+      "false true true",
+      "false false false",
+      "true true true",
+      "false true false"
+    ]
+  },
+  {
+    "id": "js-12",
+    "u": "js",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[ 2, 3 ]",
+    "why": "slice(1) returns items from index 1 to the end.",
+    "hint": "Drop the first.",
+    "code": "console.log([1, 2, 3].slice(1));",
+    "opts": [
+      "[ 2, 3 ]",
+      "[ 1, 2 ]",
+      "[ 1 ]",
+      "[ 3 ]"
+    ]
+  },
+  {
+    "id": "js-13",
+    "u": "js",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[ 1, 2, 3 ]",
+    "why": "... spreads the array's items into the new array.",
+    "hint": "Spread unpacks.",
+    "code": "console.log([...[1, 2], 3]);",
+    "opts": [
+      "[ 1, 2, 3 ]",
+      "[ [ 1, 2 ], 3 ]",
+      "[ 3, 1, 2 ]",
+      "Error"
+    ]
+  },
+  {
+    "id": "js-14",
+    "u": "js",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "cat dog",
+    "why": "|| returns the right side for any falsy value. ?? only for null or undefined.",
+    "hint": "0 is falsy.",
+    "code": "console.log(0 || \"cat\", null ?? \"dog\");",
+    "opts": [
+      "cat dog",
+      "0 dog",
+      "0 null",
+      "cat null"
+    ]
+  },
+  {
+    "id": "js-15",
+    "u": "js",
+    "k": "fill",
+    "q": "Declare a changeable variable",
+    "ans": "let",
+    "why": "let declares a variable you can reassign.",
+    "hint": "Not const, since it changes.",
+    "code": "___ count = 0;",
+    "chips": [
+      "let",
+      "const",
+      "var",
+      "def"
+    ]
+  },
+  {
+    "id": "js-16",
+    "u": "js",
+    "k": "bug",
+    "q": "Tap the line with the bug",
+    "ans": "3",
+    "why": "Line 3 is missing the closing ) before the semicolon.",
+    "hint": "Count the parentheses.",
+    "lines": [
+      "const nums = [1, 2, 3];",
+      "const doubled = nums.map(x => x * 2)",
+      "console.log(doubled;"
+    ]
+  }
+]

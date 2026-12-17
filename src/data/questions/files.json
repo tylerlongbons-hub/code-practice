@@ -1,0 +1,202 @@
+[
+  {
+    "id": "files-1",
+    "u": "files",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "a.mp3 .mp3 songs/rock",
+    "why": "name is the file, suffix is the extension, parent is the folder it's in.",
+    "hint": "parent is the folder.",
+    "code": "from pathlib import Path\np = Path(\"songs\") / \"rock\" / \"a.mp3\"\nprint(p.name, p.suffix, p.parent)",
+    "opts": [
+      "a.mp3 .mp3 songs/rock",
+      "a .mp3 songs",
+      "a.mp3 mp3 rock",
+      "songs/rock/a.mp3 .mp3 songs"
+    ]
+  },
+  {
+    "id": "files-2",
+    "u": "files",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "c ('a', 'b', 'c.txt')",
+    "why": "stem is the name without extension, parts splits the path.",
+    "hint": "stem = no extension.",
+    "code": "from pathlib import Path\nprint(Path(\"a/b/c.txt\").stem, Path(\"a/b/c.txt\").parts)",
+    "opts": [
+      "c ('a', 'b', 'c.txt')",
+      "c.txt ('a', 'b', 'c')",
+      "c ['a', 'b', 'c.txt']",
+      ".txt ('a', 'b')"
+    ]
+  },
+  {
+    "id": "files-3",
+    "u": "files",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "{\"a\": [1, 2]}",
+    "why": "JSON always uses double quotes.",
+    "hint": "JSON quotes are double.",
+    "code": "import json\nprint(json.dumps({\"a\": [1, 2]}))",
+    "opts": [
+      "{\"a\": [1, 2]}",
+      "{'a': [1, 2]}",
+      "{a: [1, 2]}",
+      "{\"a\": (1, 2)}"
+    ]
+  },
+  {
+    "id": "files-4",
+    "u": "files",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "{'ok': True, 'n': None}",
+    "why": "JSON true and null become Python True and None.",
+    "hint": "Python capitalizes True and None.",
+    "code": "import json\nprint(json.loads('{\"ok\": true, \"n\": null}'))",
+    "opts": [
+      "{'ok': True, 'n': None}",
+      "{'ok': true, 'n': null}",
+      "{\"ok\": True, \"n\": None}",
+      "Error"
+    ]
+  },
+  {
+    "id": "files-5",
+    "u": "files",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "4 str",
+    "why": "rows[1] is the dog row. CSV values are read as strings.",
+    "hint": "CSV has no types.",
+    "code": "import csv, io\nrows = list(csv.DictReader(io.StringIO(\"pet,age\\ncat,2\\ndog,4\\n\")))\nprint(rows[1][\"age\"], type(rows[1][\"age\"]).__name__)",
+    "opts": [
+      "4 str",
+      "4 int",
+      "2 str",
+      "dog str"
+    ]
+  },
+  {
+    "id": "files-6",
+    "u": "files",
+    "k": "mc",
+    "q": "Which mode adds to the end of a file?",
+    "ans": "\"a\"",
+    "why": "\"a\" appends, \"w\" overwrites, \"r\" reads.",
+    "hint": "a for append.",
+    "opts": [
+      "\"a\"",
+      "\"w\"",
+      "\"r\"",
+      "\"x\""
+    ]
+  },
+  {
+    "id": "files-7",
+    "u": "files",
+    "k": "mc",
+    "q": "What does open(path, \"w\") do if the file exists?",
+    "ans": "Erases its contents and writes fresh",
+    "why": "\"w\" truncates the file. Use \"a\" to keep existing content.",
+    "hint": "Careful with w.",
+    "opts": [
+      "Erases its contents and writes fresh",
+      "Adds to the end",
+      "Raises an error",
+      "Reads it"
+    ]
+  },
+  {
+    "id": "files-8",
+    "u": "files",
+    "k": "fill",
+    "q": "Join path pieces with pathlib",
+    "ans": "/",
+    "why": "Path objects use / to join pieces.",
+    "hint": "Which operator joins Paths?",
+    "code": "p = Path(\"data\") ___ \"pets.csv\"",
+    "chips": [
+      "/",
+      "+",
+      "\\",
+      ","
+    ]
+  },
+  {
+    "id": "files-9",
+    "u": "files",
+    "k": "fill",
+    "q": "Read CSV rows as dicts",
+    "ans": "DictReader",
+    "why": "DictReader uses the header row as keys.",
+    "hint": "Dict + Reader.",
+    "code": "reader = csv.___(f)",
+    "chips": [
+      "DictReader",
+      "reader",
+      "Dict",
+      "DictWriter"
+    ]
+  },
+  {
+    "id": "files-10",
+    "u": "files",
+    "k": "bug",
+    "q": "Tap the line with the bug",
+    "ans": "2",
+    "why": "read is a method, so it needs parentheses: f.read().",
+    "hint": "Method calls need ().",
+    "lines": [
+      "f = open(\"a.txt\")",
+      "text = f.read",
+      "f.close()"
+    ]
+  },
+  {
+    "id": "files-11",
+    "u": "files",
+    "k": "order",
+    "q": "Put the JSON load in order",
+    "why": "Import, open with with, load the JSON from the file, then use the data.",
+    "hint": "Open before loading.",
+    "lines": [
+      "import json",
+      "with open(\"pets.json\") as f:",
+      "    data = json.load(f)",
+      "print(data)"
+    ]
+  },
+  {
+    "id": "files-12",
+    "u": "files",
+    "k": "mc",
+    "q": "json.load vs json.loads?",
+    "ans": "load reads a file, loads reads a string",
+    "why": "The s in loads stands for string.",
+    "hint": "s = string.",
+    "opts": [
+      "load reads a file, loads reads a string",
+      "load reads a string, loads reads a file",
+      "They are the same",
+      "loads writes JSON"
+    ]
+  },
+  {
+    "id": "files-13",
+    "u": "files",
+    "k": "mc",
+    "q": "How do you check if a Path exists?",
+    "ans": "p.exists()",
+    "why": "Path has an exists() method that returns True or False.",
+    "hint": "Method call.",
+    "opts": [
+      "p.exists()",
+      "p.exists",
+      "exists(p) always",
+      "p.is_file() is the only way"
+    ]
+  }
+]

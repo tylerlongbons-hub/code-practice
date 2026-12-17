@@ -1,0 +1,239 @@
+[
+  {
+    "id": "power-1",
+    "u": "power",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[1, 2]",
+    "why": "yield makes gen a generator, and list() collects every yielded value.",
+    "hint": "Two yields, two values.",
+    "code": "def gen():\n    yield 1\n    yield 2\nprint(list(gen()))",
+    "opts": [
+      "[1, 2]",
+      "[1]",
+      "None",
+      "(1, 2)"
+    ]
+  },
+  {
+    "id": "power-2",
+    "u": "power",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "0 1",
+    "why": "Each next() continues from where the last yield paused.",
+    "hint": "It pauses, not restarts.",
+    "code": "def nums():\n    for n in range(3):\n        yield n\ng = nums()\nprint(next(g), next(g))",
+    "opts": [
+      "0 1",
+      "0 0",
+      "1 2",
+      "0 1 2"
+    ]
+  },
+  {
+    "id": "power-3",
+    "u": "power",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "5 0",
+    "why": "A generator is used up after one pass, so the second sum gets nothing.",
+    "hint": "Generators are one-shot.",
+    "code": "g = (n * n for n in range(3))\nprint(sum(g), sum(g))",
+    "opts": [
+      "5 0",
+      "5 5",
+      "0 0",
+      "5 None"
+    ]
+  },
+  {
+    "id": "power-4",
+    "u": "power",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "16",
+    "why": "lambda is a small anonymous function. 4 * 4 = 16.",
+    "hint": "Square of 4.",
+    "code": "sq = lambda x: x * x\nprint(sq(4))",
+    "opts": [
+      "16",
+      "8",
+      "4",
+      "lambda"
+    ]
+  },
+  {
+    "id": "power-5",
+    "u": "power",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "['1', '2']",
+    "why": "map applies str to each item.",
+    "hint": "Convert each to text.",
+    "code": "print(list(map(str, [1, 2])))",
+    "opts": [
+      "['1', '2']",
+      "[1, 2]",
+      "\"12\"",
+      "[str, str]"
+    ]
+  },
+  {
+    "id": "power-6",
+    "u": "power",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[2, 3]",
+    "why": "filter keeps items where the function returns True.",
+    "hint": "Which are greater than 1?",
+    "code": "print(list(filter(lambda n: n > 1, [0, 1, 2, 3])))",
+    "opts": [
+      "[2, 3]",
+      "[1, 2, 3]",
+      "[0, 1]",
+      "[False, False, True, True]"
+    ]
+  },
+  {
+    "id": "power-7",
+    "u": "power",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[1, 2, 3]",
+    "why": "chain loops through several iterables as if they were one.",
+    "hint": "Glue them end to end.",
+    "code": "from itertools import chain\nprint(list(chain([1, 2], [3])))",
+    "opts": [
+      "[1, 2, 3]",
+      "[[1, 2], [3]]",
+      "[1, 2, [3]]",
+      "(1, 2, 3)"
+    ]
+  },
+  {
+    "id": "power-8",
+    "u": "power",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "HI",
+    "why": "@shout replaces hi with wrapper, which uppercases the result.",
+    "hint": "upper().",
+    "code": "def shout(fn):\n    def wrapper():\n        return fn().upper()\n    return wrapper\n@shout\ndef hi():\n    return \"hi\"\nprint(hi())",
+    "opts": [
+      "HI",
+      "hi",
+      "HI!",
+      "hi!"
+    ]
+  },
+  {
+    "id": "power-9",
+    "u": "power",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[('a', 'b'), ('a', 'c'), ('b', 'c')]",
+    "why": "combinations gives unique pairs in order, without repeats.",
+    "hint": "Order doesn't matter in combinations.",
+    "code": "from itertools import combinations\nprint(list(combinations(\"abc\", 2)))",
+    "opts": [
+      "[('a', 'b'), ('a', 'c'), ('b', 'c')]",
+      "[('a', 'b'), ('b', 'c'), ('c', 'a')]",
+      "['ab', 'ac', 'bc', 'ba']",
+      "[('a', 'a'), ('b', 'b')]"
+    ]
+  },
+  {
+    "id": "power-10",
+    "u": "power",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "['A', 'b', 'c']",
+    "why": "key=str.lower compares lowercase versions, so A sorts like a.",
+    "hint": "Case-insensitive sort.",
+    "code": "print(sorted([\"b\", \"A\", \"c\"], key=str.lower))",
+    "opts": [
+      "['A', 'b', 'c']",
+      "['b', 'A', 'c']",
+      "['b', 'c', 'A']",
+      "['c', 'b', 'A']"
+    ]
+  },
+  {
+    "id": "power-11",
+    "u": "power",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "[10, 15, 20]",
+    "why": "count(10, 5) goes 10, 15, 20, ... forever, and islice takes the first 3.",
+    "hint": "Start 10, step 5.",
+    "code": "from itertools import count, islice\nprint(list(islice(count(10, 5), 3)))",
+    "opts": [
+      "[10, 15, 20]",
+      "[10, 11, 12]",
+      "[5, 10, 15]",
+      "[10, 15, 20, 25]"
+    ]
+  },
+  {
+    "id": "power-12",
+    "u": "power",
+    "k": "fill",
+    "q": "Complete the type hints",
+    "ans": ":",
+    "why": "Parameters use name: type. The return type uses ->.",
+    "hint": "Colon for parameters.",
+    "code": "def greet(name___ str) -> str:",
+    "chips": [
+      ":",
+      "=",
+      "->",
+      ","
+    ]
+  },
+  {
+    "id": "power-13",
+    "u": "power",
+    "k": "fill",
+    "q": "Make this function a generator",
+    "ans": "yield",
+    "why": "yield produces a value and pauses.",
+    "hint": "Same word as line 2.",
+    "code": "def two():\n    ___ 1\n    yield 2",
+    "chips": [
+      "yield",
+      "return",
+      "give",
+      "next"
+    ]
+  },
+  {
+    "id": "power-14",
+    "u": "power",
+    "k": "bug",
+    "q": "Tap the line with the bug",
+    "ans": "4",
+    "why": "The decorator must return wrapper, not fn, or the wrapping never happens.",
+    "hint": "Which function should replace the original?",
+    "lines": [
+      "def deco(fn):",
+      "    def wrapper():",
+      "        return fn()",
+      "    return fn"
+    ]
+  },
+  {
+    "id": "power-15",
+    "u": "power",
+    "k": "order",
+    "q": "Put the decorator in order",
+    "why": "Define the decorator, define wrapper inside, return the changed result, then return wrapper.",
+    "hint": "wrapper is defined before it is returned.",
+    "lines": [
+      "def loud(fn):",
+      "    def wrapper():",
+      "        return fn().upper()",
+      "    return wrapper"
+    ]
+  }
+]

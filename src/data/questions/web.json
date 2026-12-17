@@ -1,0 +1,213 @@
+[
+  {
+    "id": "web-1",
+    "u": "web",
+    "k": "mc",
+    "q": "Which HTTP method reads data without changing it?",
+    "ans": "GET",
+    "why": "GET fetches a resource.",
+    "hint": "Read = GET.",
+    "opts": [
+      "GET",
+      "POST",
+      "DELETE",
+      "PUT"
+    ]
+  },
+  {
+    "id": "web-2",
+    "u": "web",
+    "k": "mc",
+    "q": "Which HTTP method usually creates a new resource?",
+    "ans": "POST",
+    "why": "POST sends data to create something, like a new order.",
+    "hint": "Create = POST.",
+    "opts": [
+      "POST",
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ]
+  },
+  {
+    "id": "web-3",
+    "u": "web",
+    "k": "mc",
+    "q": "Which status code means success?",
+    "ans": "200",
+    "why": "200 OK means the request worked.",
+    "hint": "2xx = success.",
+    "opts": [
+      "200",
+      "404",
+      "500",
+      "301"
+    ]
+  },
+  {
+    "id": "web-4",
+    "u": "web",
+    "k": "mc",
+    "q": "Which status code means a resource was created?",
+    "ans": "201",
+    "why": "201 Created is common after a successful POST.",
+    "hint": "Right after creating.",
+    "opts": [
+      "201",
+      "204",
+      "400",
+      "200"
+    ]
+  },
+  {
+    "id": "web-5",
+    "u": "web",
+    "k": "mc",
+    "q": "Which status code means not found?",
+    "ans": "404",
+    "why": "404 Not Found: no resource at that URL.",
+    "hint": "The famous one.",
+    "opts": [
+      "404",
+      "403",
+      "401",
+      "500"
+    ]
+  },
+  {
+    "id": "web-6",
+    "u": "web",
+    "k": "mc",
+    "q": "Which status code means the server crashed?",
+    "ans": "500",
+    "why": "5xx codes are server errors.",
+    "hint": "5xx = server.",
+    "opts": [
+      "500",
+      "404",
+      "400",
+      "302"
+    ]
+  },
+  {
+    "id": "web-7",
+    "u": "web",
+    "k": "mc",
+    "q": "Which status code means the request data was invalid?",
+    "ans": "400",
+    "why": "400 Bad Request: the client sent something the server can't use.",
+    "hint": "4xx = client error.",
+    "opts": [
+      "400",
+      "401",
+      "201",
+      "503"
+    ]
+  },
+  {
+    "id": "web-8",
+    "u": "web",
+    "k": "mc",
+    "q": "What is JSON?",
+    "ans": "A text format for data, like {\"pet\": \"cat\"}",
+    "why": "JSON is language-independent text built from objects, arrays, strings, numbers, booleans and null.",
+    "hint": "Looks like a dict.",
+    "opts": [
+      "A text format for data, like {\"pet\": \"cat\"}",
+      "A programming language",
+      "A database",
+      "A Python library only"
+    ]
+  },
+  {
+    "id": "web-9",
+    "u": "web",
+    "k": "mc",
+    "q": "What is a REST API?",
+    "ans": "URLs for resources, acted on with HTTP methods",
+    "why": "For example GET /pets lists pets, DELETE /pets/3 removes one.",
+    "hint": "Resources + methods.",
+    "opts": [
+      "URLs for resources, acted on with HTTP methods",
+      "A Python framework",
+      "A database type",
+      "A CSS style"
+    ]
+  },
+  {
+    "id": "web-10",
+    "u": "web",
+    "k": "mc",
+    "q": "What does FastAPI do?",
+    "ans": "Builds Python web APIs, using type hints for validation and docs",
+    "why": "You write functions with type hints, and FastAPI turns them into endpoints with automatic docs.",
+    "hint": "Python web framework.",
+    "opts": [
+      "Builds Python web APIs, using type hints for validation and docs",
+      "Styles web pages",
+      "Stores data in tables",
+      "Runs JavaScript"
+    ]
+  },
+  {
+    "id": "web-11",
+    "u": "web",
+    "k": "fill",
+    "q": "Complete the route decorator",
+    "ans": "get",
+    "why": "@app.get defines a GET endpoint.",
+    "hint": "Lowercase method name.",
+    "code": "@app.___(\"/pets\")\ndef list_pets():\n    return pets",
+    "chips": [
+      "get",
+      "GET",
+      "route_get",
+      "fetch"
+    ]
+  },
+  {
+    "id": "web-12",
+    "u": "web",
+    "k": "bug",
+    "q": "Tap the line with the bug",
+    "ans": "2",
+    "why": "JSON strings must use double quotes.",
+    "hint": "Which quotes are allowed in JSON?",
+    "lines": [
+      "{",
+      "    \"pet\": 'cat',",
+      "    \"age\": 2",
+      "}"
+    ]
+  },
+  {
+    "id": "web-13",
+    "u": "web",
+    "k": "mc",
+    "q": "What does PUT usually do?",
+    "ans": "Replace or update a resource",
+    "why": "PUT updates, PATCH partially updates.",
+    "hint": "Update.",
+    "opts": [
+      "Replace or update a resource",
+      "Read a resource",
+      "Delete a resource",
+      "Log in"
+    ]
+  },
+  {
+    "id": "web-14",
+    "u": "web",
+    "k": "mc",
+    "q": "In https://api.example.com/pets?kind=cat, what is kind=cat?",
+    "ans": "A query parameter",
+    "why": "Everything after ? is the query string, used for filters.",
+    "hint": "After the ?.",
+    "opts": [
+      "A query parameter",
+      "The path",
+      "The protocol",
+      "A header"
+    ]
+  }
+]

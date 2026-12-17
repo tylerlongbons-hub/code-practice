@@ -1,0 +1,267 @@
+[
+  {
+    "id": "str-1",
+    "u": "str",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "yth",
+    "why": "Index 1 is y, and the stop 4 is not included, so indexes 1, 2, 3: y t h.",
+    "hint": "Start included, stop excluded.",
+    "code": "s = \"python\"\nprint(s[1:4])",
+    "opts": [
+      "yth",
+      "pyt",
+      "ytho",
+      "tho"
+    ]
+  },
+  {
+    "id": "str-2",
+    "u": "str",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "nohtyp",
+    "why": "A step of -1 walks backwards from the end.",
+    "hint": "[::-1] reverses.",
+    "code": "s = \"python\"\nprint(s[::-1])",
+    "opts": [
+      "nohtyp",
+      "python",
+      "n",
+      "nothyp"
+    ]
+  },
+  {
+    "id": "str-3",
+    "u": "str",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "['a', 'b', 'c']",
+    "why": "split cuts the string at each comma and returns a list.",
+    "hint": "split always returns a list.",
+    "code": "print(\"a,b,c\".split(\",\"))",
+    "opts": [
+      "['a', 'b', 'c']",
+      "'a b c'",
+      "['a,b,c']",
+      "('a', 'b', 'c')"
+    ]
+  },
+  {
+    "id": "str-4",
+    "u": "str",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "a-b",
+    "why": "join glues the list together with the string in front of the dot between items.",
+    "hint": "The separator goes between items.",
+    "code": "print(\"-\".join([\"a\", \"b\"]))",
+    "opts": [
+      "a-b",
+      "-a-b",
+      "['a-b']",
+      "ab-"
+    ]
+  },
+  {
+    "id": "str-5",
+    "u": "str",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "hi!",
+    "why": "strip removes spaces from both ends.",
+    "hint": "strip trims the edges only.",
+    "code": "print(\"  hi  \".strip() + \"!\")",
+    "opts": [
+      "hi!",
+      "hi  !",
+      "hi !",
+      "hi"
+    ]
+  },
+  {
+    "id": "str-6",
+    "u": "str",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "ace",
+    "why": "Step 2 takes every second character starting at a.",
+    "hint": "Start at index 0, jump 2.",
+    "code": "s = \"abcdef\"\nprint(s[::2])",
+    "opts": [
+      "ace",
+      "bdf",
+      "abc",
+      "fedcba"
+    ]
+  },
+  {
+    "id": "str-7",
+    "u": "str",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "def",
+    "why": "-3 is the third character from the end (d), and no stop means go to the end.",
+    "hint": "Count back 3 from the end.",
+    "code": "s = \"abcdef\"\nprint(s[-3:])",
+    "opts": [
+      "def",
+      "abc",
+      "cde",
+      "fed"
+    ]
+  },
+  {
+    "id": "str-8",
+    "u": "str",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "3",
+    "why": "Lowercase is \"banana\", which has a at positions 2, 4, 6.",
+    "hint": "Lowercase it first.",
+    "code": "print(\"Banana\".lower().count(\"a\"))",
+    "opts": [
+      "3",
+      "2",
+      "1",
+      "6"
+    ]
+  },
+  {
+    "id": "str-9",
+    "u": "str",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "bat",
+    "why": "replace swaps every \"c\" for \"b\". Strings are never changed in place; a new string is returned.",
+    "hint": "First letter changes.",
+    "code": "print(\"cat\".replace(\"c\", \"b\"))",
+    "opts": [
+      "bat",
+      "cat",
+      "cab",
+      "bac"
+    ]
+  },
+  {
+    "id": "str-10",
+    "u": "str",
+    "k": "bug",
+    "q": "Tap the line with the bug",
+    "ans": "2",
+    "why": "Line 2 throws away the result. upper() returns a new string, so use name = name.upper().",
+    "hint": "String methods return a new string.",
+    "lines": [
+      "name = \"luna\"",
+      "name.upper()",
+      "print(name)"
+    ]
+  },
+  {
+    "id": "str-11",
+    "u": "str",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "True",
+    "why": "endswith checks the ending and returns a bool.",
+    "hint": "Does it end with .mp3?",
+    "code": "print(\"song.mp3\".endswith(\".mp3\"))",
+    "opts": [
+      "True",
+      "False",
+      ".mp3",
+      "Error"
+    ]
+  },
+  {
+    "id": "str-12",
+    "u": "str",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "Hello World",
+    "why": "title() capitalizes the first letter of each word.",
+    "hint": "Each word gets a capital.",
+    "code": "print(\"hello world\".title())",
+    "opts": [
+      "Hello World",
+      "Hello world",
+      "HELLO WORLD",
+      "hello world"
+    ]
+  },
+  {
+    "id": "str-13",
+    "u": "str",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "bcde",
+    "why": "From index 1 up to (not including) the last character.",
+    "hint": "Drop the first and last.",
+    "code": "s = \"abcdef\"\nprint(s[1:-1])",
+    "opts": [
+      "bcde",
+      "abcdef",
+      "abcde",
+      "bcdef"
+    ]
+  },
+  {
+    "id": "str-14",
+    "u": "str",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "0042",
+    "why": "zfill pads the left with zeros until the string is 4 wide.",
+    "hint": "z is for zero.",
+    "code": "print(\"42\".zfill(4))",
+    "opts": [
+      "0042",
+      "4200",
+      "42",
+      "00042"
+    ]
+  },
+  {
+    "id": "str-15",
+    "u": "str",
+    "k": "mc",
+    "q": "What does this print?",
+    "ans": "aaab",
+    "why": "* repeats the string, + joins strings.",
+    "hint": "\"a\" three times, then b.",
+    "code": "print(\"a\" * 3 + \"b\")",
+    "opts": [
+      "aaab",
+      "ababab",
+      "aaabbb",
+      "ab"
+    ]
+  },
+  {
+    "id": "str-16",
+    "u": "str",
+    "k": "mc",
+    "q": "s = \"report.csv\". What is s[-3:]?",
+    "ans": "csv",
+    "why": "The last 3 characters are c, s, v. For any extension, Path(s).suffix is safer.",
+    "hint": "Count back 3 from the end.",
+    "opts": [
+      "csv",
+      ".cs",
+      "report",
+      "scv"
+    ]
+  },
+  {
+    "id": "str-17",
+    "u": "str",
+    "k": "type",
+    "q": "Call the method that removes whitespace from both ends of s",
+    "ans": "s.strip()",
+    "why": "strip() trims both ends, lstrip/rstrip do one side.",
+    "hint": "It starts with str...",
+    "accept": [
+      "strip()"
+    ]
+  }
+]
